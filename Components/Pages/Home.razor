@@ -64,16 +64,16 @@
         <div class="min-w-0">
             <span class="eyebrow">
                 <span class="eyebrow-dot"></span>
-                <span>Independent .NET, AI &amp; Cloud Engineer</span>
+                <span>Hi, I’m Bipin Paul.</span>
             </span>
 
             <h1 class="hero-title mt-5 sm:mt-6">
-                I build .NET apps, AI agents,
-                <span class="hero-subtitle">and cloud infrastructure.</span>
+                I build business software
+                <span class="hero-subtitle">with ASP.NET Core and Blazor.</span>
             </h1>
 
             <p class="hero-lead">
-                I'm a .NET engineer based in Kathmandu. I build ERP and QMS products with C#, ASP.NET Core, and Blazor, including AI agents for business search and planning. I also maintain Krafter, an open-source .NET 10 SaaS starter, and deploy applications to Azure and Google Cloud.
+                Most of my work is on ERP and quality management systems. I also build AI agents for these applications and handle deployments on Azure and Google Cloud.
             </p>
 
             <div class="mt-6 flex flex-col gap-3 sm:mt-7 sm:flex-row sm:flex-wrap sm:items-center">
@@ -85,7 +85,7 @@
                     <Svg Icon="Svg.Icons.Github" SizeClasses="w-4 h-4"/>
                     <span>See work on GitHub</span>
                 </a>
-                <a href="#resume" class="ak-action-link justify-center sm:justify-start">
+                <a href="@WebsiteKeys.ResumePreviewUrl" target="_blank" rel="noopener noreferrer" class="ak-action-link justify-center sm:justify-start">
                     <span>Open resume</span>
                     <span class="ak-action-link-arrow" aria-hidden="true">&rarr;</span>
                 </a>
@@ -104,7 +104,7 @@
             </div>
 
             <p class="identity-summary-role">
-                .NET, AI &amp; Cloud Engineer | C#, ASP.NET Core, Blazor | Azure &amp; Google Cloud
+                Independent .NET and cloud engineer
             </p>
 
             <div class="identity-summary-meta">
@@ -138,19 +138,24 @@
     @* Hero proof grid *@
     <div class="hero-proof-grid mt-8 sm:mt-12">
         <div class="hero-proof-card">
-            <span class="hero-proof-meta">Flagship</span>
-            <span class="hero-proof-value">Krafter · @LiveStats.KrafterStars★</span>
-            <span class="hero-proof-label">An open-source .NET 10 SaaS starter — multi-tenant, Blazor WebAssembly, built for AI-assisted development.</span>
+            <span class="hero-proof-meta">Open source</span>
+            <span class="hero-proof-value">Krafter
+                @if (LiveStats.KrafterStars is int stars)
+                {
+                    <text> · @(stars)★</text>
+                }
+            </span>
+            <span class="hero-proof-label">I maintain a .NET starter for SaaS apps that keep each customer’s data separate.</span>
         </div>
         <div class="hero-proof-card">
             <span class="hero-proof-meta">Day to day</span>
-            <span class="hero-proof-value">ERP &amp; QMS products</span>
-            <span class="hero-proof-label">ERP and QMS products with AI agents for business search, production planning, and purchasing.</span>
+            <span class="hero-proof-value">Stock and orders</span>
+            <span class="hero-proof-label">I build workflows that let teams check who changed an order and when.</span>
         </div>
         <div class="hero-proof-card">
-            <span class="hero-proof-meta">In the open</span>
-            <span class="hero-proof-value">Tools &amp; samples</span>
-            <span class="hero-proof-label">Developer utilities and Blazor / DevOps samples, public on GitHub since 2014.</span>
+            <span class="hero-proof-meta">Developer tools</span>
+            <span class="hero-proof-value">Aspire packages</span>
+            <span class="hero-proof-label">I wrote two packages to share development secrets and give local services stable HTTPS addresses.</span>
         </div>
     </div>
 </header>
@@ -176,11 +181,8 @@
 @* ================ FOCUS AREAS ================ *@
 <section class="ak-section">
     <div class="ak-section-header ak-section-header--center">
-        <span class="ak-kicker-chip">What I focus on</span>
-        <h2 class="ak-section-title">My core stack and focus.</h2>
-        <p class="ak-section-subtitle">
-            The day-to-day tools and patterns behind the products and the open-source work.
-        </p>
+        <span class="ak-kicker-chip">Engineering</span>
+        <h2 class="ak-section-title">How I build and run .NET apps</h2>
     </div>
 
     <div class="ak-info-tile-grid ak-info-tile-grid--3 mt-10">
@@ -200,19 +202,16 @@
 @* ================ FEATURED PROJECT ================ *@
 <section id="work" class="ak-section">
     <div class="ak-section-header ak-section-header--center">
-        <span class="ak-kicker-chip">Open source &amp; public work</span>
-        <h2 class="ak-section-title">Things I keep open on GitHub.</h2>
-        <p class="ak-section-subtitle">
-            A SaaS starter, developer tools, and Blazor samples &mdash; the work I get to share publicly.
-        </p>
+        <span class="ak-kicker-chip">Open source</span>
+        <h2 class="ak-section-title">Projects on GitHub</h2>
     </div>
 
     <div class="ak-feature-showcase mt-12">
         <div class="ak-feature-showcase-copy">
-            <span class="ak-feature-showcase-label">Featured &middot; Krafter</span>
-            <h3 class="ak-feature-showcase-title">A .NET 10 SaaS starter I maintain in the open.</h3>
+            <span class="ak-feature-showcase-label">Krafter</span>
+            <h3 class="ak-feature-showcase-title">Where I start a new .NET SaaS app</h3>
             <p class="ak-feature-showcase-description">
-                Krafter is a multi-tenant .NET 10 starter built on Vertical Slice Architecture with a Blazor WebAssembly front-end. It's a GitHub template made for AI-assisted feature development — the baseline I reach for when starting a new product. It has its own home at getkrafter.dev and @LiveStats.KrafterStars stars on GitHub.
+                I use Krafter so I don’t have to set up sign-in, roles and tenant isolation from scratch for every app. I can run the Blazor UI and API together or deploy them separately.
             </p>
             <div class="mt-6 flex flex-wrap gap-2">
                 <span class="capability-chip">Vertical slice architecture</span>
@@ -237,35 +236,35 @@
             <figure class="capability-panel">
                 <header>
                     <span class="capability-panel-eyebrow">How Krafter is built</span>
-                    <h3 class="capability-panel-title">Structured by feature, from UI down to deploy.</h3>
+                    <h3 class="capability-panel-title">Inside the template</h3>
                 </header>
                 <ul class="capability-list">
                     <li>
                         <span class="capability-lane">UI</span>
                         <div>
-                            <strong>Blazor hybrid front-end</strong>
-                            <span>Composable pages, typed clients, feature-aligned folders.</span>
+                            <strong>Blazor</strong>
+                            <span>Pages and typed API clients are grouped by feature.</span>
                         </div>
                     </li>
                     <li>
                         <span class="capability-lane">API</span>
                         <div>
-                            <strong>Minimal API slices</strong>
-                            <span>Routes, validation, and handlers grouped by feature, not by layer.</span>
+                            <strong>Minimal APIs</strong>
+                            <span>Each feature keeps its routes, validation and handlers together.</span>
                         </div>
                     </li>
                     <li>
                         <span class="capability-lane">Data</span>
                         <div>
-                            <strong>Migrations &amp; persistence</strong>
-                            <span>Schema changes are checked in, applied automatically, reviewable.</span>
+                            <strong>Database migrations</strong>
+                            <span>Schema changes live in source control and run automatically.</span>
                         </div>
                     </li>
                     <li>
                         <span class="capability-lane">Ops</span>
                         <div>
                             <strong>Containers &amp; CI/CD</strong>
-                            <span>Docker images and pipelines so production stays a routine event.</span>
+                            <span>Build pipelines package the app as Docker images.</span>
                         </div>
                     </li>
                 </ul>
@@ -315,9 +314,9 @@
         <div class="grid gap-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
             <div>
                 <span class="capability-panel-eyebrow">Resume</span>
-                <h2 class="ak-section-title mt-2 !text-[1.6rem] md:!text-[2rem]">Professional background &amp; technical experience.</h2>
+                <h2 class="ak-section-title mt-2 !text-[1.6rem] md:!text-[2rem]">Work history and skills</h2>
                 <p class="mt-3 max-w-2xl text-foreground-secondary">
-                    My experience with .NET, AI integration, business applications, and cloud infrastructure.
+                    A two-page PDF covering my roles, projects and education.
                 </p>
             </div>
             <div class="flex flex-wrap gap-3">
@@ -342,9 +341,9 @@
 <section class="ak-section">
     <div class="ak-section-header ak-section-header--center">
         <span class="ak-kicker-chip">Writing</span>
-        <h2 class="ak-section-title">Recent posts.</h2>
+        <h2 class="ak-section-title">Selected articles</h2>
         <p class="ak-section-subtitle">
-            Practical .NET, Blazor, Azure, and implementation notes &mdash; written from real project work.
+            Notes on .NET and Blazor, from sharing sign-in tokens to fixing a flicker on page load.
         </p>
     </div>
 
@@ -410,6 +409,22 @@
 
     private static readonly IReadOnlyList<ProjectItem> OtherProjects =
     [
+        new(
+            "SecretSync",
+            "I built SecretSync so teammates don’t have to copy development secrets by hand. It pulls them when the Aspire AppHost starts and saves changes in encrypted form when it stops.",
+            "https://github.com/AditiKraft/AditiKraft.Aspire.Hosting.SecretSync",
+            ["Aspire", "GitHub", "S3"],
+            "Aspire package",
+            "C#",
+            "#2563EB"),
+        new(
+            "HttpsGateway",
+            "I wanted a stable HTTPS address for each local service, even when its port changed. HttpsGateway handles routing and certificates for Aspire apps.",
+            "https://github.com/AditiKraft/AditiKraft.Aspire.Hosting.HttpsGateway",
+            ["Aspire", "YARP", "HTTPS"],
+            "Aspire package",
+            "C#",
+            "#2563EB"),
         new(
             "UrlShortener",
             "A self-hostable URL shortener: ASP.NET Core Minimal API, PostgreSQL, Auth0 for auth, and a Blazor WebAssembly UI.",

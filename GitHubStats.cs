@@ -3,13 +3,12 @@ using System.Text.Json;
 
 /// <summary>
 /// Holds GitHub figures fetched once at build time and baked into the static HTML.
-/// Values default to the last-known counts so the site still renders if the API
-/// is unreachable during generation.
+/// Missing figures are omitted when the GitHub API is unavailable.
 /// </summary>
 public static class LiveStats
 {
     /// <summary>Stars on the canonical Krafter repository (AditiKraft/Krafter).</summary>
-    public static int KrafterStars { get; set; } = 90;
+    public static int? KrafterStars { get; set; }
 }
 
 /// <summary>
@@ -55,7 +54,7 @@ public static class GitHubStats
         }
         catch
         {
-            // Network/API failure during generation: keep the fallback value.
+            // Leave the count out if GitHub is unavailable during generation.
         }
 
         return null;

@@ -49,7 +49,7 @@ app.UseAntiforgery();
 app.MapRazorComponents<App>();
 
 // Fetch live GitHub figures once, before the static generator renders the pages,
-// so the real numbers are baked into the output. Falls back to last-known values.
+// the site shows a count only when GitHub returns one.
 await GitHubStats.LoadAsync();
 
 app.UseBlazorStaticGenerator(!app.Environment.IsDevelopment());
