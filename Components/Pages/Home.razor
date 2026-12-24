@@ -257,7 +257,7 @@
                         <span class="capability-lane">Data</span>
                         <div>
                             <strong>Database migrations</strong>
-                            <span>Schema changes live in source control and run automatically.</span>
+                            <span>Aspire runs migrations automatically in local development. Production needs its own migration step.</span>
                         </div>
                     </li>
                     <li>
@@ -411,7 +411,7 @@
     [
         new(
             "SecretSync",
-            "I built SecretSync so teammates don’t have to copy development secrets by hand. It pulls them when the Aspire AppHost starts and saves changes in encrypted form when it stops.",
+            "SecretSync pulls development secrets when the Aspire AppHost starts. It pushes encrypted changes on a normal shutdown. A crash or force quit can skip that step.",
             "https://github.com/AditiKraft/AditiKraft.Aspire.Hosting.SecretSync",
             ["Aspire", "GitHub", "S3"],
             "Aspire package",
@@ -435,7 +435,7 @@
             "#2563EB"),
         new(
             "GitWorktreeManager",
-            "I used AI coding agents to build Git Worktree Manager so I could fix a bug on another branch without stashing my work.",
+            "I used AI coding agents to build Git Worktree Manager so I could run several agents on the same repo, each in its own worktree.",
             "https://github.com/iambipinpaul/GitWorktreeManager",
             ["Visual Studio", "JetBrains", "Git"],
             "IDE tooling",
