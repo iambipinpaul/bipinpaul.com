@@ -1,7 +1,7 @@
-﻿@using BlazorStatic
-@using System.Globalization
-@using BlazorStatic.Services
+﻿@using System.Globalization
 @using System.Text.RegularExpressions
+@using BlazorStatic
+@using BlazorStatic.Services
 @inject BlazorStaticContentService<BlogFrontMatter> blazorStaticContentService
 
 <HeadContent>
@@ -14,6 +14,15 @@
         <meta name="description" content="@post.FrontMatter.Lead"/>
         <meta name="keywords" content="@string.Join(", ", post.FrontMatter.Tags)"/>
         <meta name="author" content="@string.Join(", ", post.FrontMatter.Authors.Select(a => a.Name))"/>
+
+        @if (post.HtmlContent.Contains("<pre", StringComparison.OrdinalIgnoreCase))
+        {
+            <link id="hljs-dark-theme" rel="stylesheet" media="(prefers-color-scheme: dark)" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/tokyo-night-dark.min.css"/>
+            <link id="hljs-light-theme" rel="stylesheet" media="(prefers-color-scheme: light)" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css"/>
+            <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+            <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/csharp.min.js"></script>
+            <script defer src="/article.js"></script>
+        }
 
         <!-- Open Graph / Facebook -->
         <meta property="og:type" content="article"/>
@@ -115,7 +124,7 @@
                 </a>
                 <a href="/blog"
                    class="article-meta-link">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
                     </svg>
                     <span>Back to blog</span>
@@ -139,7 +148,7 @@
                 {
                     <a href="@blazorStaticContentService.Options.PageUrl/@(prevPost.Url)" class="group flex flex-col">
                         <div class="flex items-center gap-2 text-xs text-foreground-muted mb-2">
-                            <svg class="w-4 h-4 transition-transform group-hover:-translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <svg class="w-4 h-4 transition-transform group-hover:-translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
                             </svg>
                             <span class="font-medium uppercase tracking-wider">Previous</span>
@@ -157,7 +166,7 @@
                     <a href="@blazorStaticContentService.Options.PageUrl/@(nextPost.Url)" class="group flex flex-col md:text-right">
                         <div class="flex items-center gap-2 text-xs text-foreground-muted mb-2 md:justify-end">
                             <span class="font-medium uppercase tracking-wider">Next</span>
-                            <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
                             </svg>
                         </div>

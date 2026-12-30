@@ -18,38 +18,10 @@
     <!-- Load local Tailwind CSS instead of CDN -->
     <link rel="stylesheet" href="app.min.css"/>
 
-    <link id="hljs-dark-theme" rel="stylesheet" media="(prefers-color-scheme: dark)" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/tokyo-night-dark.min.css">
-    <link id="hljs-light-theme" rel="stylesheet" media="(prefers-color-scheme: light)" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css">
     <HeadOutlet/>
 </head>
 
 <body class="site-body font-sans text-foreground-secondary">
 <Routes/>
 </body>
-
-<!-- Fixed script loading order: main library first, then language modules -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/csharp.min.js"></script>
-<script>
-    // Initialize highlight.js when DOM is ready and after potential dynamic content loads
-    document.addEventListener('DOMContentLoaded', function() {
-        hljs.highlightAll();
-    });
-
-    // For static generated pages, also run immediately
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', function() {
-            hljs.highlightAll();
-        });
-    } else {
-        hljs.highlightAll();
-    }
-
-    // Re-highlight when navigating in Blazor (for SPA behavior)
-    window.addEventListener('popstate', function() {
-        setTimeout(function() {
-            hljs.highlightAll();
-        }, 100);
-    });
-</script>
 </html>

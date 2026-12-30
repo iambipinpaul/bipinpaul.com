@@ -7,7 +7,7 @@
     @foreach (var post in posts)
     {
         var firstImageUrl = ExtractFirstImageUrl(post.HtmlContent);
-        var extraTopics = post.Tags.Count() - 4;
+        var extraTopics = post.Tags.Count() - MaxPreviewTopics;
         var url = $"{blazorStaticContentService.Options.PageUrl}/{post.Url}";
         <li>
             <article class="post-preview">
@@ -32,13 +32,15 @@
                 <div class="post-summary">
                     <p>@((MarkupString)post.FrontMatter.Lead)</p>
                     <div class="post-topics">
-                        @foreach (var tag in post.Tags.Take(4))
+                        @foreach (var (index, tag) in post.Tags.Take(MaxPreviewTopics).Index())
                         {
-                            <a href="@blazorStaticContentService.Options.Tags.TagsPageUrl/@tag.EncodedName">@tag.Name</a>
-                        }
-                        @if (extraTopics > 0)
-                        {
-                            <span>+@extraTopics</span>
+                            <span class="post-topic">
+                                <a href="@blazorStaticContentService.Options.Tags.TagsPageUrl/@tag.EncodedName">@tag.Name</a>
+                                @if (extraTopics > 0 && index == MaxPreviewTopics - 1)
+                                {
+                                    <span>+@extraTopics</span>
+                                }
+                            </span>
                         }
                     </div>
                     <a class="action-link" aria-label='Read article "@(post.FrontMatter.Title)"' href="@url">
@@ -54,6 +56,8 @@
 </ul>
 
 @code {
+    private const int MaxPreviewTopics = 4;
+
     List<Post<BlogFrontMatter>> posts = new();
 
     [Parameter] public List<Post<BlogFrontMatter>>? Posts { get; set; }

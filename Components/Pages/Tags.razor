@@ -13,6 +13,7 @@
         .OrderByDescending(topic => topic.Count)
         .ToList();
 
+    <PageTitle>Explore Topics | @WebsiteKeys.Title</PageTitle>
     <header class="page-heading">
         <span class="section-label">@topics.Count topics</span>
         <h1>Explore Topics</h1>
@@ -41,6 +42,7 @@
         .Where(post => post.FrontMatter.Tags.Contains(topicName))
         .ToList();
 }
+<PageTitle>@topicName | Topics | @WebsiteKeys.Title</PageTitle>
 <header class="page-heading">
     <a href="/tags" class="action-link">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">

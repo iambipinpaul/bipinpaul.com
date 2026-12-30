@@ -201,7 +201,7 @@ Now our final step is to register our services in startup , here we are register
 
 Now run the application , you should see a spinner ,when application  will make http calls.
 
-<img src="media/blazor-spinner.gif" class="img-fluid">
+<img src="media/blazor-spinner.gif" class="img-fluid" width="1906" height="999" loading="lazy" alt="A spinner appears while the Blazor app waits for an API response and disappears when the request completes.">
 
 We can show that spinner from other components as well  when ever we need to show, we just has to inject `SpinnerService` and call `Show()` and `Hide()` method to show and hide spinner respectively.
 
