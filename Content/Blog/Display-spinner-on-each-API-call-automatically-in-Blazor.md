@@ -12,7 +12,7 @@ authors:
 
 > Update to .NET 5 
 
-### What is Blazor ?
+## What is Blazor ?
 
 Blazor is a free and open-source web framework that enables developers to create web apps using C# and HTML.
 
@@ -35,7 +35,7 @@ Steps
 
 
 
-# Step 1 : Create Spinner Service 
+## Step 1 : Create Spinner Service
 
 Spinner Service class exposes two methods and two event, which  will work as a communication channel  between other Components (`MainLayout`) and Spinner component
 
@@ -59,7 +59,7 @@ public class SpinnerService
 
 
 
-# Step 2 :  Create Spinner Component 
+## Step 2 :  Create Spinner Component
 
 Here in this Spinner component , I have some css to show the Spinner on top of other html elements and for Spinner I'm using a Blazor Library called `Faso.Blazor.SpinKit` , which we can install from NuGet , It has a different kind of spinner , here I'm using  ` <SpinKitCircle />`.  to know more about this spineer visit [Github Repo](https://github.com/faso/Faso.Blazor.SpinKit) of this this NuGet library.
 
@@ -112,7 +112,7 @@ From our Spinner service when  `OnShow` event will be fired, `ShowSpinner()` met
 ```
 
 
-# Step 3 : Create Custom HttpMessageHandler
+## Step 3 : Create Custom HttpMessageHandler
 
 In order to fire `OnShow` and `OnHide` event each time our application will make request we need to add our own custom `HttpMessageHandler`. (i.e. `BlazorDisplaySpinnerAutomaticallyHttpMessageHandler`)
 
@@ -146,7 +146,7 @@ namespace BlazorDisplaySpinnerAutomatically
 }
 ```
 
-# Step 4 : Add Spinner Component in MainLayout 
+## Step 4 : Add Spinner Component in MainLayout
 
 `MainLayout` is component which will be rendered for each component so we will  add our `Spinner` component on our `MainLayout` Component.
 
@@ -169,7 +169,7 @@ namespace BlazorDisplaySpinnerAutomatically
 
 ```
 
-# Step 5 : Register Services
+## Step 5 : Register Services
 
 Now our final step is to register our services in startup , here we are registering `SpinnerService` , Our Custom `HttpMessageHandler`  (i.e. `BlazorDisplaySpinnerAutomaticallyHttpMessageHandler`)  and Also we need to register `HttpClient` and pass our custom `HttpMessageHandler` as `InnerHandler`.
 

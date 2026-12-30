@@ -11,7 +11,7 @@ authors:
 
 I am just a beginner in the web development ,I did some search and came to know the following things.
 
-# What is the Difference between ASP.NET core 1.0 and other ASP.NET versions?
+## What is the Difference between ASP.NET core 1.0 and other ASP.NET versions?
 
 ASP.NET core is a completely rewritten form Scratch and Open-source and having some new functionality .All the ASP.NET Things (MVC , Web API, SingnalR) are unified under the same umbrella which as called the ASP.NET core. Starting form ASP.NET core 1.0 it supports different ways to add package ,Dependencies and other third party library support(bower ).
 
@@ -22,13 +22,13 @@ Currently its in the development, RC1 is already released in NOV ,RC2 will be re
 <blockquote class="twitter-tweet" data-lang="en"><p lang="en" dir="ltr">Announcing the Fastest <a href="https://t.co/lFP493yVbj">https://t.co/lFP493yVbj</a> Yet, <a href="https://t.co/lFP493yVbj">https://t.co/lFP493yVbj</a> Core 1.1 RTM <a href="https://t.co/wFJw7oEYqx">https://t.co/wFJw7oEYqx</a> <a href="https://twitter.com/hashtag/AspNetCore?src=hash&amp;ref_src=twsrc%5Etfw">#AspNetCore</a></p>&mdash; Taiseer Joudeh (@TJoudeh) <a href="https://twitter.com/TJoudeh/status/799012140698845184?ref_src=twsrc%5Etfw">November 16, 2016</a></blockquote>
 <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
 
-# What is the difference between ASP.NET and other Web Development Platform?
+## What is the difference between ASP.NET and other Web Development Platform?
 
 ASP.NET is a Web Development framework from Microsoft which support wide range of Programming language means that you can write your business logics any one of the .NET language (C#, Visual Basic and F# but Currently it only supports c# other language support is coming).
 
 Where as other Web Development platform is confined to a single programming language , like PHP, Ruby on Rails.
 
-# What are the benefits of getting start with ASP.NET core ?
+## What are the benefits of getting start with ASP.NET core ?
 
 At this point you already knew that ASP.NET can be programmed in any of the .NET language .It supports C# and It is 1st priority of the ASP.NET creator to support C#. When you are choosing C# for the ASP.NET means you are also opening door for System Apps/Software Development, Yes you can develop Apps for IOS,MAC,ANDROID and off course for the windows Platforms.
 

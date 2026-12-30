@@ -59,314 +59,261 @@
     </script>
 </HeadContent>
 
-@* ================ HERO ================ *@
-<header class="hero-section">
-    <div class="grid gap-8 lg:grid-cols-[minmax(0,1.45fr)_minmax(280px,1fr)] lg:gap-10 lg:items-center">
-        <div class="min-w-0">
-            <span class="eyebrow">
-                <span class="eyebrow-dot"></span>
-                <span>Hi, I’m Bipin Paul.</span>
-            </span>
-
-            <h1 class="hero-title mt-5 sm:mt-6">
-                I build business software
-                <span class="hero-subtitle">with ASP.NET Core and Blazor.</span>
+<header class="introduction">
+    <div class="hero">
+        <div class="hero-copy">
+            <p class="greeting">Hi, I’m Bipin Paul.</p>
+            <h1 class="hero-title">
+                I build business software with <span>ASP.NET Core</span> <span>and Blazor.</span>
             </h1>
 
             <p class="hero-lead">
                 I work on ERP and quality management systems. One of the AI agents I built lets people search records using the same permissions they have in the app.
             </p>
 
-            <div class="mt-6 flex flex-col gap-3 sm:mt-7 sm:flex-row sm:flex-wrap sm:items-center">
-                <a href="https://iambip.in/upwork" target="_blank" rel="noopener noreferrer" class="btn-primary w-full sm:w-auto">
-                    <svg class="w-4 h-4 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M18.561 13.158c-1.102 0-2.135-.467-3.074-1.227l.228-1.076.008-.042c.207-1.143.849-3.06 2.839-3.06 1.492 0 2.703 1.212 2.703 2.703-.001 1.489-1.212 2.702-2.704 2.702zm0-8.14c-2.539 0-4.51 1.649-5.31 4.366-1.22-1.834-2.148-4.036-2.687-5.892H7.828v7.112c-.002 1.406-1.141 2.546-2.547 2.548-1.405-.002-2.543-1.143-2.545-2.548V3.492H0v7.112c0 2.914 2.37 5.303 5.281 5.303 2.913 0 5.283-2.389 5.283-5.303v-1.19c.529 1.107 1.182 2.229 1.974 3.221l-1.673 7.873h2.797l1.213-5.71c1.063.679 2.285 1.109 3.686 1.109 3 0 5.439-2.452 5.439-5.45 0-3-2.439-5.439-5.439-5.439z"/></svg>
+            <div class="actions mt-8">
+                <a href="https://iambip.in/upwork" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                    <Svg Icon="Svg.Icons.Upwork" SizeClasses="w-4 h-4 shrink-0"/>
                     <span>Hire me on Upwork</span>
                 </a>
-                <a href="@WebsiteKeys.GitHubProfile" target="_blank" rel="noopener noreferrer" class="btn-secondary w-full sm:w-auto">
+                <a href="@WebsiteKeys.GitHubProfile" target="_blank" rel="noopener noreferrer" class="action-link">
                     <Svg Icon="Svg.Icons.Github" SizeClasses="w-4 h-4"/>
                     <span>See work on GitHub</span>
                 </a>
-                <a href="@WebsiteKeys.ResumePreviewUrl" target="_blank" rel="noopener noreferrer" class="ak-action-link justify-center sm:justify-start">
+                <a href="@WebsiteKeys.ResumePreviewUrl" target="_blank" rel="noopener noreferrer" class="action-link">
                     <span>Open resume</span>
-                    <span class="ak-action-link-arrow" aria-hidden="true">&rarr;</span>
+                    <span aria-hidden="true">&rarr;</span>
                 </a>
             </div>
         </div>
 
-        <aside class="identity-summary">
-            <div class="identity-summary-heading">
-                <div class="identity-summary-photo">
-                    <img src="images/bipinpaul.jpeg" alt="Bipin Paul" fetchpriority="high"/>
-                </div>
-                <div>
-                    <p class="identity-summary-name">Bipin Paul</p>
-                    <p class="identity-summary-handle">@@@WebsiteKeys.Username</p>
-                </div>
+        <aside class="profile">
+            <img class="portrait" src="images/bipinpaul.jpeg" alt="Bipin Paul" fetchpriority="high"/>
+            <div class="profile-heading">
+                <p class="profile-name">Bipin Paul</p>
+                <p class="profile-handle">@@@WebsiteKeys.Username</p>
             </div>
 
-            <p class="identity-summary-role">
+            <p class="profile-role">
                 Independent .NET and cloud engineer
             </p>
 
-            <div class="identity-summary-meta">
+            <div class="profile-location">
                 <span>Kathmandu</span>
-                <span class="identity-summary-meta-dot"></span>
                 <span>Nepal</span>
-                <span class="identity-summary-meta-dot"></span>
                 <span>UTC+5:45</span>
             </div>
 
-            <div class="identity-summary-links">
-                <a class="identity-summary-link" href="@WebsiteKeys.GitHubProfile" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <div class="profile-links">
+                <a class="nav-icon-link" href="@WebsiteKeys.GitHubProfile" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
                     <Svg Icon="Svg.Icons.Github" SizeClasses="w-4 h-4"/>
                 </a>
-                <a class="identity-summary-link" href="https://iambip.in/upwork" target="_blank" rel="noopener noreferrer" aria-label="Upwork">
-                    <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M18.561 13.158c-1.102 0-2.135-.467-3.074-1.227l.228-1.076.008-.042c.207-1.143.849-3.06 2.839-3.06 1.492 0 2.703 1.212 2.703 2.703-.001 1.489-1.212 2.702-2.704 2.702zm0-8.14c-2.539 0-4.51 1.649-5.31 4.366-1.22-1.834-2.148-4.036-2.687-5.892H7.828v7.112c-.002 1.406-1.141 2.546-2.547 2.548-1.405-.002-2.543-1.143-2.545-2.548V3.492H0v7.112c0 2.914 2.37 5.303 5.281 5.303 2.913 0 5.283-2.389 5.283-5.303v-1.19c.529 1.107 1.182 2.229 1.974 3.221l-1.673 7.873h2.797l1.213-5.71c1.063.679 2.285 1.109 3.686 1.109 3 0 5.439-2.452 5.439-5.45 0-3-2.439-5.439-5.439-5.439z"/></svg>
+                <a class="nav-icon-link" href="https://iambip.in/upwork" target="_blank" rel="noopener noreferrer" aria-label="Upwork">
+                    <Svg Icon="Svg.Icons.Upwork" SizeClasses="w-4 h-4 shrink-0"/>
                 </a>
-                <a class="identity-summary-link" href="@WebsiteKeys.LinkedIn" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                <a class="nav-icon-link" href="@WebsiteKeys.LinkedIn" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                     <Svg Icon="Svg.Icons.LinkedIn" SizeClasses="w-4 h-4"/>
                 </a>
-                <a class="identity-summary-link" href="@WebsiteKeys.X" target="_blank" rel="noopener noreferrer" aria-label="X / Twitter">
+                <a class="nav-icon-link" href="@WebsiteKeys.X" target="_blank" rel="noopener noreferrer" aria-label="X / Twitter">
                     <Svg Icon="Svg.Icons.X" SizeClasses="w-4 h-4"/>
                 </a>
-                <a class="identity-summary-link" href="@WebsiteKeys.DevTo" target="_blank" rel="noopener noreferrer" aria-label="DEV.to">
+                <a class="nav-icon-link" href="@WebsiteKeys.DevTo" target="_blank" rel="noopener noreferrer" aria-label="DEV.to">
                     <span class="text-[0.62rem] font-extrabold tracking-tight">DEV</span>
                 </a>
             </div>
         </aside>
     </div>
 
-    @* Hero proof grid *@
-    <div class="hero-proof-grid mt-8 sm:mt-12">
-        <div class="hero-proof-card">
-            <span class="hero-proof-meta">Open source</span>
-            <span class="hero-proof-value">Krafter
+    <div class="highlights">
+        <div class="highlight">
+            <span class="section-label">Open source</span>
+            <span class="highlight-title">Krafter
                 @if (LiveStats.KrafterStars is int stars)
                 {
-                    <text> · @(stars)★</text>
+                    <span class="text-sm font-medium text-foreground-tertiary tracking-normal"> · @(stars)★</span>
                 }
             </span>
-            <span class="hero-proof-label">I maintain a .NET starter for SaaS apps that keep each customer’s data separate.</span>
+            <span class="highlight-description">I maintain a .NET starter for SaaS apps that keep each customer’s data separate.</span>
         </div>
-        <div class="hero-proof-card">
-            <span class="hero-proof-meta">Day to day</span>
-            <span class="hero-proof-value">Stock and orders</span>
-            <span class="hero-proof-label">I build workflows that let teams check who changed an order and when.</span>
+        <div class="highlight">
+            <span class="section-label">Day to day</span>
+            <span class="highlight-title">Stock and orders</span>
+            <span class="highlight-description">I build workflows that let teams check who changed an order and when.</span>
         </div>
-        <div class="hero-proof-card">
-            <span class="hero-proof-meta">Developer tools</span>
-            <span class="hero-proof-value">Aspire packages</span>
-            <span class="hero-proof-label">I wrote two packages to share development secrets and give local services stable HTTPS addresses.</span>
+        <div class="highlight">
+            <span class="section-label">Developer tools</span>
+            <span class="highlight-title">Aspire packages</span>
+            <span class="highlight-description">I wrote two packages to share development secrets and give local services stable HTTPS addresses.</span>
         </div>
     </div>
 </header>
 
-@* ================ FOUNDATION STRIP ================ *@
-<section class="mt-8 sm:mt-10">
-    <div class="ak-logo-strip">
-        <div class="ak-logo-strip-inner">
-            <span class="ak-logo-strip-label">Day-to-day stack</span>
-            <ul class="ak-logo-strip-list">
-                @foreach (var item in StackChips)
+<section class="portfolio-section engineering">
+    <header>
+        <span class="section-label">Engineering</span>
+        <h2>How I build and run .NET apps</h2>
+        <div class="stack">
+            <h3>Day-to-day stack</h3>
+            <ul class="tech-list">
+                @foreach (var item in Stack)
                 {
-                    <li class="ak-logo-strip-item">
-                        <span class="logo-dot"></span>
-                        <span>@item</span>
-                    </li>
+                    <li>@item</li>
                 }
             </ul>
         </div>
-    </div>
-</section>
+    </header>
 
-@* ================ FOCUS AREAS ================ *@
-<section class="ak-section">
-    <div class="ak-section-header ak-section-header--center">
-        <span class="ak-kicker-chip">Engineering</span>
-        <h2 class="ak-section-title">How I build and run .NET apps</h2>
-    </div>
-
-    <div class="ak-info-tile-grid ak-info-tile-grid--3 mt-10">
+    <dl class="engineering-list">
         @foreach (var area in FocusAreas)
         {
-            <article class="ak-info-tile">
-                <span class="ak-info-tile-icon @area.IconClass">
-                    @((MarkupString)area.IconSvg)
-                </span>
-                <h3 class="ak-info-tile-title">@area.Title</h3>
-                <p class="ak-info-tile-description">@area.Description</p>
-            </article>
+            <div>
+                <dt>@area.Title</dt>
+                <dd>@area.Description</dd>
+            </div>
         }
-    </div>
+    </dl>
 </section>
 
-@* ================ FEATURED PROJECT ================ *@
-<section id="work" class="ak-section">
-    <div class="ak-section-header ak-section-header--center">
-        <span class="ak-kicker-chip">Open source</span>
-        <h2 class="ak-section-title">Projects on GitHub</h2>
-    </div>
+<section id="work" class="portfolio-section">
+    <header class="section-heading">
+        <span class="section-label">Open source</span>
+        <h2>Projects on GitHub</h2>
+    </header>
 
-    <div class="ak-feature-showcase mt-12">
-        <div class="ak-feature-showcase-copy">
-            <span class="ak-feature-showcase-label">Krafter</span>
-            <h3 class="ak-feature-showcase-title">Where I start a new .NET SaaS app</h3>
-            <p class="ak-feature-showcase-description">
+    <article class="featured-project">
+        <div class="feature-copy">
+            <h3>Krafter</h3>
+            <p class="feature-subtitle">Where I start a new .NET SaaS app</p>
+            <p class="feature-description">
                 I use Krafter so I don’t have to set up sign-in, roles and tenant isolation from scratch for every app. I can run the Blazor UI and API together or deploy them separately.
             </p>
-            <div class="mt-6 flex flex-wrap gap-2">
-                <span class="capability-chip">Vertical slice architecture</span>
-                <span class="capability-chip">Multi-tenant</span>
-                <span class="capability-chip">Blazor WebAssembly</span>
-                <span class="capability-chip">.NET 10</span>
-                <span class="capability-chip">GitHub template</span>
-            </div>
-            <div class="mt-7 flex flex-wrap gap-3">
+            <ul class="tech-list mt-5">
+                <li>Vertical slice architecture</li>
+                <li>Multi-tenant</li>
+                <li>Blazor WebAssembly</li>
+                <li>.NET 10</li>
+                <li>GitHub template</li>
+            </ul>
+            <div class="actions mt-7">
                 <a href="https://github.com/AditiKraft/Krafter" target="_blank" rel="noopener noreferrer" class="btn-primary">
                     <Svg Icon="Svg.Icons.Github" SizeClasses="w-4 h-4"/>
                     <span>Open Krafter on GitHub</span>
                 </a>
-                <a href="https://getkrafter.dev" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+                <a href="https://getkrafter.dev" target="_blank" rel="noopener noreferrer" class="action-link">
                     <span>Visit getkrafter.dev</span>
                     <span aria-hidden="true">&rarr;</span>
                 </a>
             </div>
         </div>
 
-        <div class="ak-feature-showcase-visual">
-            <figure class="capability-panel">
-                <header>
-                    <span class="capability-panel-eyebrow">How Krafter is built</span>
-                    <h3 class="capability-panel-title">Inside the template</h3>
-                </header>
-                <ul class="capability-list">
-                    <li>
-                        <span class="capability-lane">UI</span>
-                        <div>
-                            <strong>Blazor</strong>
-                            <span>Pages and typed API clients are grouped by feature.</span>
-                        </div>
-                    </li>
-                    <li>
-                        <span class="capability-lane">API</span>
-                        <div>
-                            <strong>Minimal APIs</strong>
-                            <span>Each feature keeps its routes, validation and handlers together.</span>
-                        </div>
-                    </li>
-                    <li>
-                        <span class="capability-lane">Data</span>
-                        <div>
-                            <strong>Database migrations</strong>
-                            <span>Aspire runs migrations automatically in local development. Production needs its own migration step.</span>
-                        </div>
-                    </li>
-                    <li>
-                        <span class="capability-lane">Ops</span>
-                        <div>
-                            <strong>Containers &amp; CI/CD</strong>
-                            <span>Build pipelines package the app as Docker images.</span>
-                        </div>
-                    </li>
-                </ul>
-            </figure>
-        </div>
-    </div>
+        <figure class="architecture">
+            <header>
+                <span class="section-label">How Krafter is built</span>
+                <h4>Inside the template</h4>
+            </header>
+            <ul class="architecture-list">
+                <li>
+                    <span class="layer-name">UI</span>
+                    <div>
+                        <strong>Blazor</strong>
+                        <span>Pages and typed API clients are grouped by feature.</span>
+                    </div>
+                </li>
+                <li>
+                    <span class="layer-name">API</span>
+                    <div>
+                        <strong>Minimal APIs</strong>
+                        <span>Each feature keeps its routes, validation and handlers together.</span>
+                    </div>
+                </li>
+                <li>
+                    <span class="layer-name">Data</span>
+                    <div>
+                        <strong>Database migrations</strong>
+                        <span>Aspire runs migrations automatically in local development. Production needs its own migration step.</span>
+                    </div>
+                </li>
+                <li>
+                    <span class="layer-name">Ops</span>
+                    <div>
+                        <strong>Containers &amp; CI/CD</strong>
+                        <span>Build pipelines package the app as Docker images.</span>
+                    </div>
+                </li>
+            </ul>
+        </figure>
+    </article>
 
-    @* Other projects *@
-    <div class="project-card-grid mt-12">
+    <div class="project-index">
         @foreach (var project in OtherProjects)
         {
-            <article class="project-card">
-                <header class="project-card-header">
-                    <span class="project-card-kind">@project.Kind</span>
-                    <span class="project-card-lang">
-                        <span class="project-card-lang-dot"></span>
-                        <span>@project.Language</span>
-                    </span>
+            <article class="project-entry">
+                <header>
+                    <span class="project-kind">@project.Kind</span>
+                    <h3>
+                        @foreach (var part in Regex.Split(project.Name, @"(?<=[a-z.])(?=[A-Z])"))
+                        {
+                            <text>@part</text><wbr/>
+                        }
+                    </h3>
                 </header>
-
-                <h3 class="project-card-title">
-                    @foreach (var part in Regex.Split(project.Name, @"(?<=[a-z.])(?=[A-Z])"))
-                    {
-                        <text>@part</text><wbr/>
-                    }
-                </h3>
-                <p class="project-card-description">@project.Description</p>
-
-                <ul class="project-card-tags">
-                    @foreach (var tag in project.Tags)
-                    {
-                        <li class="capability-chip">@tag</li>
-                    }
-                </ul>
-
-                <footer class="project-card-footer">
-                    <a href="@project.Url" target="_blank" rel="noopener noreferrer"
-                       class="project-card-link" aria-label="View @project.Name on GitHub">
-                        <Svg Icon="Svg.Icons.Github" SizeClasses="w-4 h-4"/>
-                        <span>View on GitHub</span>
-                        <span class="project-card-link-arrow" aria-hidden="true">&rarr;</span>
-                    </a>
-                </footer>
+                <div>
+                    <p>@project.Description</p>
+                    <ul class="tech-list">
+                        <li>@project.Language</li>
+                        @foreach (var tag in project.Tags)
+                        {
+                            <li>@tag</li>
+                        }
+                    </ul>
+                </div>
+                <a href="@project.Url" target="_blank" rel="noopener noreferrer"
+                   class="action-link" aria-label="View @project.Name on GitHub">
+                    <span>View on GitHub</span>
+                    <span aria-hidden="true">&rarr;</span>
+                </a>
             </article>
         }
     </div>
 </section>
 
-@* ================ RESUME ================ *@
-<section id="resume" class="ak-section">
-    <div class="capability-panel">
-        <div class="grid gap-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
-            <div>
-                <span class="capability-panel-eyebrow">Resume</span>
-                <h2 class="ak-section-title mt-2 !text-[1.6rem] md:!text-[2rem]">Work history and skills</h2>
-                <p class="mt-3 max-w-2xl text-foreground-secondary">
-                    A two-page PDF covering my roles, projects and education.
-                </p>
-            </div>
-            <div class="flex flex-wrap gap-3">
-                <a href="@WebsiteKeys.ResumePreviewUrl" target="_blank" rel="noopener noreferrer" class="btn-primary">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 3h6v6M14 10l7-7M19 14v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h6"/>
-                    </svg>
-                    <span>Open resume</span>
-                </a>
-                <a href="@WebsiteKeys.ResumeDownloadUrl" download="Bipin_Paul_Resume.pdf" class="btn-secondary">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
-                    </svg>
-                    <span>Download PDF</span>
-                </a>
-            </div>
-        </div>
-    </div>
-</section>
-
-@* ================ WRITING ================ *@
-<section class="ak-section">
-    <div class="ak-section-header ak-section-header--center">
-        <span class="ak-kicker-chip">Writing</span>
-        <h2 class="ak-section-title">Selected articles</h2>
-        <p class="ak-section-subtitle">
-            Notes on .NET and Blazor, from sharing sign-in tokens to fixing a flicker on page load.
-        </p>
-    </div>
-
-    <div class="mt-10">
-        <PostsList MaxPosts="3"/>
-    </div>
-
-    <div class="mt-10 flex justify-center">
-        <a href="/blog" class="ak-action-link">
-            <span>View all blog posts</span>
-            <span class="ak-action-link-arrow" aria-hidden="true">&rarr;</span>
+<section id="resume" class="portfolio-section resume-section">
+    <header>
+        <span class="section-label">Resume</span>
+        <h2>Work history and skills</h2>
+        <p>A two-page PDF covering my roles, projects and education.</p>
+    </header>
+    <div class="actions">
+        <a href="@WebsiteKeys.ResumePreviewUrl" target="_blank" rel="noopener noreferrer" class="btn-primary">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 3h6v6M14 10l7-7M19 14v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h6"/>
+            </svg>
+            <span>Open resume</span>
+        </a>
+        <a href="@WebsiteKeys.ResumeDownloadUrl" download="Bipin_Paul_Resume.pdf" class="btn-secondary">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+            </svg>
+            <span>Download PDF</span>
         </a>
     </div>
 </section>
 
+<section class="portfolio-section writing">
+    <header class="section-heading">
+        <span class="section-label">Writing</span>
+        <h2>Selected articles</h2>
+        <p>Notes on .NET and Blazor, from sharing sign-in tokens to fixing a flicker on page load.</p>
+    </header>
+    <PostsList MaxPosts="3" IsNested="true"/>
+    <a href="/blog" class="action-link mt-6">
+        <span>View all blog posts</span>
+        <span aria-hidden="true">&rarr;</span>
+    </a>
+</section>
+
 @code {
-    private static readonly IReadOnlyList<string> StackChips =
+    private static readonly IReadOnlyList<string> Stack =
     [
         "C#",
         "ASP.NET Core",
@@ -383,34 +330,22 @@
     [
         new(
             "Backend & APIs",
-            "I group ASP.NET Core endpoints by feature and keep the validation next to the handler.",
-            "ak-info-tile-icon",
-            """<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="8" rx="2"/><rect x="2" y="13" width="20" height="8" rx="2"/><line x1="6" y1="7" x2="6.01" y2="7"/><line x1="6" y1="17" x2="6.01" y2="17"/></svg>"""),
+            "I group ASP.NET Core endpoints by feature and keep the validation next to the handler."),
         new(
             "Blazor front-ends",
-            "Prerendering lets people read the page while Blazor WebAssembly loads.",
-            "ak-info-tile-icon",
-            """<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 10h18"/><path d="M8 21h8"/><path d="M12 18v3"/></svg>"""),
+            "Prerendering lets people read the page while Blazor WebAssembly loads."),
         new(
             "Cloud platforms",
-            "I deploy web apps to Azure App Service and run containers on Google Cloud Run.",
-            "ak-info-tile-icon",
-            """<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 18a5 5 0 0 0-1-9.9A7 7 0 0 0 3 12a5 5 0 0 0 5 6h9z"/></svg>"""),
+            "I deploy web apps to Azure App Service and run containers on Google Cloud Run."),
         new(
             "Containers & CI/CD",
-            "GitHub Actions and Azure Pipelines run my tests and build Docker images.",
-            "ak-info-tile-icon ak-info-tile-icon--gold",
-            """<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96 12 12.01l8.73-5.05"/><path d="M12 22.08V12"/></svg>"""),
+            "GitHub Actions and Azure Pipelines run my tests and build Docker images."),
         new(
             "Data",
-            "My URL shortener stores links in PostgreSQL. I also work with SQL Server and Cosmos DB.",
-            "ak-info-tile-icon",
-            """<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/></svg>"""),
+            "My URL shortener stores links in PostgreSQL. I also work with SQL Server and Cosmos DB."),
         new(
             "Architecture",
-            "In Krafter, the subdomain tells the app which customer’s workspace to open.",
-            "ak-info-tile-icon ak-info-tile-icon--gold",
-            """<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>""")
+            "In Krafter, the subdomain tells the app which customer’s workspace to open.")
     ];
 
     private static readonly IReadOnlyList<ProjectItem> OtherProjects =
@@ -473,7 +408,7 @@
             "C#")
     ];
 
-    private sealed record FocusArea(string Title, string Description, string IconClass, string IconSvg);
+    private sealed record FocusArea(string Title, string Description);
 
     private sealed record ProjectItem(
         string Name,
