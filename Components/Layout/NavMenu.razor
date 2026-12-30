@@ -2,16 +2,7 @@
 
 <header class="site-nav sticky top-0 z-[100]">
     <div class="mx-auto flex h-16 w-full max-w-3xl items-center justify-between gap-3 px-4 sm:max-w-5xl sm:px-6 lg:max-w-6xl lg:px-8">
-        <!-- Brand -->
-        <div class="min-w-0">
-            <a href="" class="group inline-flex min-w-0 items-center gap-2.5">
-                <span class="brand-mark shrink-0" aria-hidden="true">BP</span>
-                <span class="min-w-0 leading-tight">
-                    <span class="block truncate text-base font-bold tracking-[-0.02em] text-foreground">@WebsiteKeys.Title</span>
-                    <span class="hidden min-[380px]:block truncate text-xs text-foreground-muted">@WebsiteKeys.Username</span>
-                </span>
-            </a>
-        </div>
+        <BrandLink/>
 
         <div class="flex shrink-0 items-center gap-1">
             <!-- Primary navigation -->
@@ -66,13 +57,7 @@
 <div id="mobile-menu" class="mobile-menu-overlay hidden sm:hidden">
     <div class="mx-auto min-h-screen w-full max-w-3xl px-4 sm:max-w-5xl sm:px-6 lg:max-w-6xl lg:px-8">
         <div class="flex h-16 items-center justify-between gap-3">
-            <a href="" class="inline-flex min-w-0 items-center gap-2.5" aria-label="Bipin Paul — home">
-                <span class="brand-mark shrink-0" aria-hidden="true">BP</span>
-                <span class="min-w-0 leading-tight">
-                    <span class="block truncate text-base font-bold tracking-[-0.02em] text-foreground">@WebsiteKeys.Title</span>
-                    <span class="hidden min-[380px]:block truncate text-xs text-foreground-muted">@WebsiteKeys.Username</span>
-                </span>
-            </a>
+            <BrandLink/>
             <button id="close-mobile-menu-button" class="nav-icon-link" aria-label="Close menu">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-5 h-5 text-current">
                     <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path>
@@ -129,6 +114,11 @@
     document.querySelector('#mobile-menu').addEventListener('click', (event) => {
         if (event.target.closest('a')) setMobileMenu(false);
     });
+    // The desktop navigation replaces the overlay at Tailwind's sm breakpoint.
+    window.matchMedia('(min-width: 40rem)').addEventListener('change', event => {
+        if (event.matches) setMobileMenu(false);
+    });
+
     document.addEventListener('keydown', (event) => {
         if (event.key === 'Escape') setMobileMenu(false);
     });

@@ -70,7 +70,7 @@
     color-scheme: light;
 }
 
-:root[data-theme='dark'] {
+@utility dark-palette {
     color-scheme: dark;
 
     --color-background-rgb: 17 17 17;
@@ -84,17 +84,13 @@
     --color-border-strong-rgb: 90 90 88;
 }
 
+:root[data-theme='dark'] {
+    @apply dark-palette;
+}
+
 @media (prefers-color-scheme: dark) {
     :root:not([data-theme]) {
-        --color-background-rgb: 17 17 17;
-        --color-surface-rgb: 28 28 28;
-        --color-background-secondary-rgb: 37 37 37;
-        --color-background-tertiary-rgb: 48 48 48;
-        --color-text-primary-rgb: 255 255 255;
-        --color-text-secondary-rgb: 205 205 202;
-        --color-text-tertiary-rgb: 173 173 170;
-        --color-border-rgb: 58 58 56;
-        --color-border-strong-rgb: 90 90 88;
+        @apply dark-palette;
     }
 }
 
@@ -120,6 +116,7 @@
     h4,
     h5,
     h6 {
+        overflow-wrap: anywhere;
         color: var(--color-text-primary);
         font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
         font-weight: 600;
@@ -220,7 +217,7 @@
     .surface-card:hover,
     .profile-rail:hover,
     .article-surface:hover {
-        border-color: rgba(var(--color-border-light-rgb), 0.95);
+        border-color: rgb(var(--color-border-light-rgb) / 95%);
         box-shadow: var(--shadow-lg);
     }
 
@@ -262,7 +259,7 @@
         justify-content: center;
         gap: 0.5rem;
         border-radius: var(--radius-sm);
-        font-weight: 600;
+        font-weight: 500;
         font-size: 0.875rem;
         line-height: 1.25;
         text-decoration: none;
@@ -337,7 +334,7 @@
         background: var(--color-surface-subtle);
         color: var(--color-text-secondary);
         font-size: 0.82rem;
-        font-weight: 600;
+        font-weight: 500;
         letter-spacing: 0.01em;
         padding: 0.42rem 0.78rem;
         transition: border-color var(--anim-base), color var(--anim-base),
@@ -347,11 +344,6 @@
     .skill-tag-primary {
         background: var(--color-accent-soft);
         border-color: var(--color-border);
-        color: var(--color-info-strong);
-    }
-
-    :root[data-theme='dark'] .skill-tag-primary,
-    :root:not([data-theme])[data-theme-resolved='dark'] .skill-tag-primary {
         color: var(--color-info-strong);
     }
 
@@ -451,14 +443,6 @@
         color: var(--color-accent);
     }
 
-    :root[data-theme='dark'] .nav-link:hover {
-        color: var(--color-text-primary);
-    }
-
-    :root[data-theme='dark'] .nav-link-active {
-        color: var(--color-accent);
-    }
-
     .nav-icon-link,
     .footer-social-link,
     .nav-toggle {
@@ -521,7 +505,7 @@
         border-radius: 0.6rem;
         color: var(--color-text-primary);
         font-size: 1.5rem;
-        font-weight: 600;
+        font-weight: 500;
         line-height: 1.2;
         padding: 0.85rem 1rem;
         letter-spacing: -0.01em;
@@ -533,8 +517,10 @@
     }
 
     .mobile-nav-link-active {
-        background: transparent;
-        color: var(--color-accent);
+        background: var(--color-accent-soft);
+        text-decoration: underline;
+        text-decoration-thickness: 2px;
+        text-underline-offset: 0.25em;
     }
 
     .platform-link {
@@ -654,7 +640,7 @@
         gap: 0.5rem;
         color: var(--color-text-tertiary);
         font-size: 0.95rem;
-        font-weight: 600;
+        font-weight: 500;
     }
 
     .article-meta-link:hover {
@@ -717,6 +703,7 @@
     }
 
     .blog-content {
+        overflow-wrap: anywhere;
         color: var(--color-text-secondary);
         font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
         font-size: 1rem;
@@ -792,6 +779,7 @@
     }
 
     .blog-content pre {
+        overflow-wrap: normal;
         overflow-x: auto;
         border: 1px solid var(--color-border);
         border-radius: var(--radius-md);
@@ -1474,11 +1462,6 @@
         letter-spacing: 0.005em;
     }
 
-    :root:not([data-theme='dark']) .capability-chip {
-        background: var(--color-surface-subtle);
-        border-color: var(--color-border);
-    }
-
     /* Trust / foundation logo strip */
     .ak-logo-strip {
         padding: 1rem 1.25rem;
@@ -1548,7 +1531,7 @@
         align-items: center;
         gap: 0.45rem;
         color: var(--color-accent);
-        font-weight: 600;
+        font-weight: 500;
         font-size: 0.875rem;
         min-height: 44px;
         padding-inline: 0.25rem;
@@ -1764,6 +1747,7 @@
     }
 
     .project-card-title {
+        text-wrap: balance;
         font-size: 1.125rem;
         font-weight: 600;
         line-height: 1.5;
@@ -1806,8 +1790,8 @@
         background: var(--color-surface);
         color: var(--color-accent);
         font-size: 0.875rem;
-        font-weight: 600;
-        transition: background-color var(--anim-base), border-color var(--anim-base), color var(--anim-base);
+        font-weight: 500;
+        transition: border-color var(--anim-base);
     }
 
     .project-card-link:hover {
@@ -1872,6 +1856,15 @@
         font-size: 1.02rem;
         line-height: 1.8;
     }
+}
+
+/* Highlight.js loads unlayered styles. Keep its low-contrast tokens legible. */
+:root[data-theme-resolved='dark'] .blog-content :is(.hljs-comment, .hljs-meta) {
+    color: var(--color-text-tertiary);
+}
+
+:root[data-theme-resolved='light'] .blog-content .hljs-built_in {
+    color: #A44808;
 }
 
 /* Respect users who prefer reduced motion: neutralise transitions, hover

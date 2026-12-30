@@ -1,4 +1,5 @@
 @page "/"
+@using System.Text.RegularExpressions
 
 <HeadContent>
     <title>Bipin Paul | .NET, AI &amp; Cloud Engineer</title>
@@ -285,7 +286,12 @@
                     </span>
                 </header>
 
-                <h3 class="project-card-title">@project.Name</h3>
+                <h3 class="project-card-title">
+                    @foreach (var part in Regex.Split(project.Name, @"(?<=[a-z.])(?=[A-Z])"))
+                    {
+                        <text>@part</text><wbr/>
+                    }
+                </h3>
                 <p class="project-card-description">@project.Description</p>
 
                 <ul class="project-card-tags">

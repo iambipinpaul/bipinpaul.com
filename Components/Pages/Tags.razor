@@ -17,7 +17,7 @@
                 </svg>
                 @blazorStaticContentService.Posts.SelectMany(x => x.Tags).Distinct().Count() topics
             </div>
-            <h1 class="page-title mb-4 font-extrabold text-foreground">
+            <h1 class="page-title mb-4 text-foreground">
                 Explore Topics
             </h1>
             <p class="text-foreground-muted text-lg max-w-xl mx-auto">
@@ -74,8 +74,8 @@
 
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
-                <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-foreground mb-2">
-                    <span class="skill-tag text-2xl sm:text-3xl md:text-4xl px-6 py-3">@TagName</span>
+                <h1 class="text-3xl sm:text-4xl md:text-5xl text-foreground mb-2">
+                    <span class="skill-tag font-semibold text-2xl sm:text-3xl md:text-4xl px-6 py-3">@TagName</span>
                 </h1>
             </div>
             <div class="flex items-center gap-2 text-foreground-muted">
