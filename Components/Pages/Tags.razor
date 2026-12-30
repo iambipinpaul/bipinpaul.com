@@ -2,104 +2,61 @@
 @page "/tags"
 @using BlazorStatic
 @using BlazorStatic.Services
-@using System.Net
-@using System.Globalization
 @inject BlazorStaticContentService<BlogFrontMatter> blazorStaticContentService
 
 @if (TagName == null)
 {
-    <div class="py-8 sm:py-12">
-        <!-- Header -->
-        <div class="page-header mb-8 sm:mb-12">
-            <div class="pill pill-accent mb-6 inline-flex items-center gap-2 px-4 py-2 text-sm font-medium">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/>
-                </svg>
-                @blazorStaticContentService.Posts.SelectMany(x => x.Tags).Distinct().Count() topics
-            </div>
-            <h1 class="page-title mb-4 font-extrabold text-foreground">
-                Explore Topics
-            </h1>
-            <p class="text-foreground-muted text-lg max-w-xl mx-auto">
-                Discover articles organized by technology, framework, and concept
-            </p>
-        </div>
+    var topics = blazorStaticContentService.Posts
+        .SelectMany(post => post.Tags)
+        .GroupBy(tag => tag)
+        .Select(group => new { Tag = group.Key, Count = group.Count() })
+        .OrderByDescending(topic => topic.Count)
+        .ToList();
 
-        <!-- Tag Cloud -->
-        <div class="glass-card p-8 max-w-4xl mx-auto">
-            <div class="flex flex-wrap justify-center items-center gap-3">
-                @{
-                    var tagsWithCount = blazorStaticContentService.Posts
-                        .SelectMany(x => x.Tags)
-                        .GroupBy(x => x)
-                        .Select(group => new { Tag = group.Key, Count = group.Count() })
-                        .OrderByDescending(x => x.Count)
-                        .ToList();
-
-                    var maxCount = tagsWithCount.Count > 0 ? tagsWithCount.Max(x => x.Count) : 1;
-                    var minCount = tagsWithCount.Count > 0 ? tagsWithCount.Min(x => x.Count) : 1;
-
-                    foreach (var tagGroup in tagsWithCount)
-                    {
-                        var weight = maxCount == minCount
-                            ? 1.0
-                            : (double)(tagGroup.Count - minCount) / (maxCount - minCount);
-                        var fontSize = (0.82 + weight * 0.55).ToString("0.00", CultureInfo.InvariantCulture);
-                        var isLead = weight >= 0.6;
-
-                        <a class="skill-tag @(isLead ? "skill-tag-primary" : "") font-medium hover:scale-105 transition-all duration-300"
-                           style="font-size: @(fontSize)rem"
-                           href="@($"{blazorStaticContentService.Options.Tags.TagsPageUrl}/{tagGroup.Tag.EncodedName}")">
-                            @tagGroup.Tag.Name
-                            <span class="pill-muted ml-1.5 px-1.5 py-0.5 text-xs">@tagGroup.Count</span>
-                        </a>
-                    }
-                }
-            </div>
-        </div>
-    </div>
+    <PageTitle>Explore Topics | @WebsiteKeys.Title</PageTitle>
+    <header class="page-heading">
+        <span class="section-label">@topics.Count topics</span>
+        <h1>Explore Topics</h1>
+        <p>Discover articles organized by technology, framework, and concept</p>
+    </header>
+    <ul class="topic-index">
+        @foreach (var topic in topics)
+        {
+            <li>
+                <a href="@($"{blazorStaticContentService.Options.Tags.TagsPageUrl}/{topic.Tag.EncodedName}")">
+                    <span>@topic.Tag.Name</span>
+                    <span class="topic-count">@topic.Count</span>
+                </a>
+            </li>
+        }
+    </ul>
     return;
 }
 
-
-<div class="py-8">
-    <!-- Back navigation & Header -->
-    <div class="mb-10">
-        <a href="/tags" class="article-meta-link mb-6 group inline-flex items-center gap-2">
-            <svg class="w-5 h-5 transition-transform group-hover:-translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
-            </svg>
-            <span>All Topics</span>
-        </a>
-
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-            <div>
-                <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-foreground mb-2">
-                    <span class="skill-tag text-2xl sm:text-3xl md:text-4xl px-6 py-3">@TagName</span>
-                </h1>
-            </div>
-            <div class="flex items-center gap-2 text-foreground-muted">
-                <div class="meta-icon h-10 w-10 rounded-xl">
-                    <span class="font-bold">@(posts?.Count ?? 0)</span>
-                </div>
-                <span>article@(posts?.Count != 1 ? "s" : "")</span>
-            </div>
-        </div>
+@{
+    // BlazorStatic uses the encoded name for filenames and the original name in front matter.
+    var topicName = blazorStaticContentService.Posts
+        .SelectMany(post => post.Tags)
+        .FirstOrDefault(tag => tag.EncodedName == TagName)?.Name ?? TagName;
+    var posts = blazorStaticContentService.Posts
+        .Where(post => post.FrontMatter.Tags.Contains(topicName))
+        .ToList();
+}
+<PageTitle>@topicName | Topics | @WebsiteKeys.Title</PageTitle>
+<header class="page-heading">
+    <a href="/tags" class="action-link">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+        </svg>
+        All Topics
+    </a>
+    <div class="flex flex-wrap items-baseline gap-x-5">
+        <h1>@topicName</h1>
+        <span class="topic-count">@posts.Count article@(posts.Count != 1 ? "s" : "")</span>
     </div>
-
-    <PostsList Posts="posts"/>
-</div>
+</header>
+<PostsList Posts="posts"/>
 
 @code {
-
     [Parameter] public string? TagName { get; set; }
-
-    List<Post<BlogFrontMatter>>? posts;
-
-    protected override void OnInitialized()
-    {
-        if (string.IsNullOrWhiteSpace(TagName)) return;
-        posts = blazorStaticContentService.Posts.Where(x => x.FrontMatter.Tags.Contains(TagName)).ToList();
-    }
-
 }

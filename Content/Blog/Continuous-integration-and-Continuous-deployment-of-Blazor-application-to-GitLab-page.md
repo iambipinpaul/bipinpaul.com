@@ -24,7 +24,7 @@ If you have already up and running blazor application you are good to go along, 
 
 When you will host your blazor application on your GitLab or GitHub , It will treat that as a multiple page application and most of the file will not found and it will return 404 file not found when browser makes request for files so we need to have to 404.html files in our root level of the production build file inside dist folder and we also need to modify our index.html.
 
-# Step 1 : Add 404.html
+## Step 1 : Add 404.html
 
 So basically when running dotnet cli to generate build file it will also copy everything from wwwroot folder to the dist , so we will create 404.html file in wwwroot folder of our project, with the following content so that it will copy that to dist folder when running dotnet cli for publish.
 
@@ -68,7 +68,7 @@ So basically when running dotnet cli to generate build file it will also copy ev
 </body>
 </html>
 ```
-# Step 2 : Modifying our index.html file
+## Step 2 : Modifying our index.html file
 
 As I mentioned before we also have to modify our index.html file. Add following JavaScript in our index.html file just below the
 
@@ -172,7 +172,7 @@ Till now we were just configuring our blazor application so that ,if we will run
 
 > [Visit here , to know more about hosting and publishing blazor application](https://blazor.net/docs/host-and-deploy/index.html)
 
-# Step 3 : Add gitlab-ci.yml at root level of solution
+## Step 3 : Add gitlab-ci.yml at root level of solution
 
 now we need one file that will tell GitLab build runner to perform build , deploy , tests and all. File name should be **.gitlab-ci.yml*** and place this file at root level of solution folder and save the file with the following content.
 

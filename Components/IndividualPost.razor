@@ -1,7 +1,7 @@
-﻿@using BlazorStatic
-@using System.Globalization
-@using BlazorStatic.Services
+﻿@using System.Globalization
 @using System.Text.RegularExpressions
+@using BlazorStatic
+@using BlazorStatic.Services
 @inject BlazorStaticContentService<BlogFrontMatter> blazorStaticContentService
 
 <HeadContent>
@@ -14,6 +14,15 @@
         <meta name="description" content="@post.FrontMatter.Lead"/>
         <meta name="keywords" content="@string.Join(", ", post.FrontMatter.Tags)"/>
         <meta name="author" content="@string.Join(", ", post.FrontMatter.Authors.Select(a => a.Name))"/>
+
+        @if (post.HtmlContent.Contains("<pre", StringComparison.OrdinalIgnoreCase))
+        {
+            <link id="hljs-dark-theme" rel="stylesheet" media="(prefers-color-scheme: dark)" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/tokyo-night-dark.min.css"/>
+            <link id="hljs-light-theme" rel="stylesheet" media="(prefers-color-scheme: light)" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css"/>
+            <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+            <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/csharp.min.js"></script>
+            <script defer src="/article.js"></script>
+        }
 
         <!-- Open Graph / Facebook -->
         <meta property="og:type" content="article"/>
@@ -69,126 +78,83 @@
 </HeadContent>
 
 <article class="article-shell">
-    <!-- Compact Header -->
-    <header class="article-header mb-8">
-        <div class="space-y-4">
-            <!-- Date and Reading Time -->
-            <div class="flex items-center justify-between text-sm flex-wrap gap-2">
-                <time datetime="@post.FrontMatter.Published.ToString("yyyy-MM-ddTHH:mm:ss.fffK", CultureInfo.InvariantCulture)"
-                      class="text-foreground-muted font-medium">
-                    @post.FrontMatter.Published.ToString("MMMM d, yyyy", new CultureInfo("en-US"))
-                </time>
-                <span class="inline-flex items-center gap-2 text-foreground-muted">
-                    <div class="meta-icon">
-                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                        </svg>
-                    </div>
-                    <span class="font-medium">@ReadingTime min read</span>
-                </span>
-            </div>
-
-            <!-- Title -->
-            <h1 class="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground leading-tight">
-                @post.FrontMatter.Title
-            </h1>
-
-            <!-- Tags -->
-            <div class="flex flex-wrap gap-2">
-                @foreach (var tag in post.FrontMatter.Tags)
+    <header class="article-header">
+        <div class="post-date">
+            <time datetime="@post.FrontMatter.Published.ToString("yyyy-MM-ddTHH:mm:ss.fffK", CultureInfo.InvariantCulture)">
+                @post.FrontMatter.Published.ToString("MMMM d, yyyy", new CultureInfo("en-US"))
+            </time>
+            <span>@ReadingTime min read</span>
+        </div>
+        <h1>@post.FrontMatter.Title</h1>
+        <div class="post-topics">
+            @foreach (var tag in post.Tags)
+            {
+                <a href="@blazorStaticContentService.Options.Tags.TagsPageUrl/@tag.EncodedName">@tag.Name</a>
+            }
+        </div>
+        <div class="author-actions-container">
+            <div class="flex flex-wrap items-center gap-4">
+                @foreach (var author in post.FrontMatter.Authors)
                 {
-                    <a class="skill-tag text-xs uppercase tracking-wide hover:scale-105 transition-transform duration-200" href="@blazorStaticContentService.Options.Tags.TagsPageUrl/@tag">
-                        @tag
-                    </a>
+                    <div class="flex items-center gap-1">
+                        <span class="text-sm font-medium text-foreground-secondary mr-1">@author.Name</span>
+                        @if (!string.IsNullOrWhiteSpace(author.XUserName))
+                        {
+                            <a href="https://x.com/@author.XUserName" target="_blank" rel="noopener noreferrer"
+                               class="nav-icon-link" aria-label="@author.Name on X" title="@author.Name on X">
+                                <Svg SizeClasses="w-4 h-4" Icon="Svg.Icons.X"/>
+                            </a>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(author.GitHubUserName))
+                        {
+                            <a href="https://github.com/@author.GitHubUserName" target="_blank" rel="noopener noreferrer"
+                               class="nav-icon-link" aria-label="@author.Name on GitHub" title="@author.Name on GitHub">
+                                <Svg SizeClasses="w-4 h-4" Icon="Svg.Icons.Github"/>
+                            </a>
+                        }
+                    </div>
                 }
             </div>
-
-            <!-- Author Section & Quick Actions -->
-            <div class="author-actions-container pt-2">
-                <!-- Left side: Author Info -->
-                <div class="flex items-center space-x-4">
-                    @foreach (var author in post.FrontMatter.Authors)
-                    {
-                        <div class="flex items-center space-x-3">
-                            <div class="flex items-center space-x-3">
-                                <span class="text-sm font-medium text-foreground-tertiary">@author.Name</span>
-
-                                <!-- Social links -->
-                                <div class="flex items-center space-x-2">
-                                    @if (!string.IsNullOrWhiteSpace(author.XUserName))
-                                    {
-                                        <a target="_blank" rel="noopener noreferrer"
-                                           href="https://x.com/@author.XUserName"
-                                           class="article-meta-link"
-                                           title="@author.Name on X">
-                                            <Svg SizeClasses="w-4 h-4" Icon="Svg.Icons.X"/>
-                                        </a>
-                                    }
-                                    @if (!string.IsNullOrWhiteSpace(author.GitHubUserName))
-                                    {
-                                        <a target="_blank" rel="noopener noreferrer"
-                                           href="https://github.com/@author.GitHubUserName"
-                                           class="article-meta-link"
-                                           title="@author.Name on GitHub">
-                                            <Svg SizeClasses="w-4 h-4" Icon="Svg.Icons.Github"/>
-                                        </a>
-                                    }
-                                </div>
-                            </div>
-                        </div>
-                    }
-                </div>
-
-                <!-- Right side: Quick Actions -->
-                <div class="article-actions">
-                    <a target="_blank" rel="noopener noreferrer"
-                       href="@($"{WebsiteKeys.BlogPostStorageAddress}/{FileName}.md")"
-                       class="article-meta-link">
-                        <Svg SizeClasses="w-4 h-4" Icon="Svg.Icons.Github"/>
-                        <span>Edit on GitHub</span>
-                    </a>
-                    <a href="/blog"
-                       class="article-meta-link">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
-                        </svg>
-                        <span>Back to blog</span>
-                    </a>
-                </div>
+            <div class="article-actions">
+                <a target="_blank" rel="noopener noreferrer"
+                   href="@($"{WebsiteKeys.BlogPostStorageAddress}/{FileName}.md")"
+                   class="article-meta-link">
+                    <Svg SizeClasses="w-4 h-4" Icon="Svg.Icons.Github"/>
+                    <span>Edit on GitHub</span>
+                </a>
+                <a href="/blog"
+                   class="article-meta-link">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                    </svg>
+                    <span>Back to blog</span>
+                </a>
             </div>
         </div>
     </header>
-
-    <!-- Main Content -->
-    <div class="article-surface p-5 sm:p-6 md:p-8 max-w-none">
-        <main>
-            <div class="max-w-none">
-                <div class="blog-content">
-                    @((MarkupString)post.HtmlContent)
-                </div>
-                <p class="mt-8 text-sm text-foreground-secondary">
-                    If this helped, you can <a href="https://buymemomo.com/iambipinpaul" class="underline underline-offset-4">buy me a momo</a>.
-                </p>
-            </div>
-        </main>
+    <div class="blog-content">
+        @((MarkupString)post.HtmlContent)
     </div>
+    <p class="mt-8 text-sm text-foreground-secondary">
+        If this helped, you can <a href="https://buymemomo.com/iambipinpaul" class="underline underline-offset-4">buy me a momo</a>.
+    </p>
 
     <!-- Prev/Next Navigation -->
     @if (prevPost != null || nextPost != null)
     {
-        <div class="mt-10 pt-8 border-t border-border">
-            <div class="grid gap-4 md:grid-cols-2">
+        <nav class="article-pagination" aria-label="Adjacent articles">
+            <div class="grid gap-8 md:grid-cols-2">
                 @if (prevPost != null)
                 {
-                    <a href="@blazorStaticContentService.Options.PageUrl/@(prevPost.Url)" class="group block p-5 rounded-xl border border-border bg-surface hover:border-accent/30 hover:shadow-lg transition-all duration-200">
+                    <a href="@blazorStaticContentService.Options.PageUrl/@(prevPost.Url)" class="group flex flex-col">
                         <div class="flex items-center gap-2 text-xs text-foreground-muted mb-2">
-                            <svg class="w-4 h-4 transition-transform group-hover:-translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <svg class="w-4 h-4 transition-transform group-hover:-translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
                             </svg>
-                            <span class="font-semibold uppercase tracking-wider">Previous</span>
+                            <span class="font-medium uppercase tracking-wider">Previous</span>
                         </div>
-                        <h3 class="text-base font-bold text-foreground line-clamp-2 group-hover:text-accent transition-colors">@prevPost.FrontMatter.Title</h3>
-                        <time class="mt-1 block text-sm text-foreground-muted">@prevPost.FrontMatter.Published.ToString("MMM d, yyyy", new CultureInfo("en-US"))</time>
+                        <span class="font-semibold leading-snug text-foreground group-hover:underline underline-offset-4">@prevPost.FrontMatter.Title</span>
+                        <time class="mt-auto pt-1 text-sm text-foreground-muted">@prevPost.FrontMatter.Published.ToString("MMM d, yyyy", new CultureInfo("en-US"))</time>
                     </a>
                 }
                 else
@@ -197,19 +163,19 @@
                 }
                 @if (nextPost != null)
                 {
-                    <a href="@blazorStaticContentService.Options.PageUrl/@(nextPost.Url)" class="group block p-5 rounded-xl border border-border bg-surface hover:border-accent/30 hover:shadow-lg transition-all duration-200 md:text-right">
+                    <a href="@blazorStaticContentService.Options.PageUrl/@(nextPost.Url)" class="group flex flex-col md:text-right">
                         <div class="flex items-center gap-2 text-xs text-foreground-muted mb-2 md:justify-end">
-                            <span class="font-semibold uppercase tracking-wider">Next</span>
-                            <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <span class="font-medium uppercase tracking-wider">Next</span>
+                            <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
                             </svg>
                         </div>
-                        <h3 class="text-base font-bold text-foreground line-clamp-2 group-hover:text-accent transition-colors">@nextPost.FrontMatter.Title</h3>
-                        <time class="mt-1 block text-sm text-foreground-muted">@nextPost.FrontMatter.Published.ToString("MMM d, yyyy", new CultureInfo("en-US"))</time>
+                        <span class="font-semibold leading-snug text-foreground group-hover:underline underline-offset-4">@nextPost.FrontMatter.Title</span>
+                        <time class="mt-auto pt-1 text-sm text-foreground-muted">@nextPost.FrontMatter.Published.ToString("MMM d, yyyy", new CultureInfo("en-US"))</time>
                     </a>
                 }
             </div>
-        </div>
+        </nav>
     }
 
     <script src="https://giscus.app/client.js"
