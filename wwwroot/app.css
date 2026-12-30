@@ -4,100 +4,61 @@
 :root {
     color-scheme: light dark;
 
-    /* Aditi Kraft — Canvas / Slate Ink foundation (light) */
-    --color-background: #F8FAFC;
-    --color-background-rgb: 248 250 252;
-    --color-background-secondary: #F1F5F9;
-    --color-background-secondary-rgb: 241 245 249;
-    --color-background-tertiary: #F1F5F9;
-    --color-background-tertiary-rgb: 241 245 249;
-    --color-surface: #FFFFFF;
+    --color-background-rgb: 247 247 245;
     --color-surface-rgb: 255 255 255;
-    --color-surface-subtle: #F1F5F9;
-    --color-surface-subtle-rgb: 241 245 249;
-    --color-surface-hover: #F1F5F9;
-    --color-overlay: rgba(15, 23, 42, 0.6);
+    --color-background-secondary-rgb: 239 239 237;
+    --color-background-tertiary-rgb: 230 230 228;
+    --color-text-primary-rgb: 17 17 17;
+    --color-text-secondary-rgb: 73 73 71;
+    --color-text-tertiary-rgb: 99 99 96;
+    --color-border-rgb: 220 220 216;
+    --color-border-strong-rgb: 182 182 178;
 
-    --color-text-primary: #0F172A;
-    --color-text-primary-rgb: 15 23 42;
-    --color-text-secondary: #475569;
-    --color-text-secondary-rgb: 71 85 105;
-    --color-text-tertiary: #64748B;
-    --color-text-tertiary-rgb: 100 116 139;
-    --color-text-muted: #64748B;
-    --color-text-muted-rgb: 100 116 139;
+    --color-background: rgb(var(--color-background-rgb));
+    --color-surface: rgb(var(--color-surface-rgb));
+    --color-background-secondary: rgb(var(--color-background-secondary-rgb));
+    --color-background-tertiary: rgb(var(--color-background-tertiary-rgb));
+    --color-text-primary: rgb(var(--color-text-primary-rgb));
+    --color-text-secondary: rgb(var(--color-text-secondary-rgb));
+    --color-text-tertiary: rgb(var(--color-text-tertiary-rgb));
+    --color-border: rgb(var(--color-border-rgb));
+    --color-border-strong: rgb(var(--color-border-strong-rgb));
+    --color-text-muted-rgb: var(--color-text-tertiary-rgb);
+    --color-text-muted: var(--color-text-tertiary);
+    --color-accent-rgb: var(--color-text-primary-rgb);
+    --color-accent: var(--color-text-primary);
+    --color-accent-soft-rgb: var(--color-background-tertiary-rgb);
+    --color-accent-soft: var(--color-background-tertiary);
+    --color-border-light-rgb: var(--color-border-rgb);
+    --color-border-light: var(--color-border);
+    --color-info-rgb: var(--color-text-primary-rgb);
+    --color-info: var(--color-text-primary);
+    --color-success-rgb: var(--color-text-primary-rgb);
+    --color-success: var(--color-text-primary);
+    --color-warning-rgb: var(--color-text-primary-rgb);
+    --color-warning: var(--color-text-primary);
+    --color-error-rgb: var(--color-text-primary-rgb);
+    --color-error: var(--color-text-primary);
 
-    /* Brand Blue is the only primary interaction color */
-    --color-accent: #2563EB;
-    --color-accent-rgb: 37 99 235;
-    --color-accent-strong: #1D4ED8;
-    --color-accent-soft: #DBEAFE;
-    --color-accent-soft-rgb: 219 234 254;
-    --color-accent-active: #1E40AF;
-    --color-accent-secondary: #7C3AED;
-    --color-accent-secondary-rgb: 124 58 237;
+    --color-surface-subtle: var(--color-background-secondary);
+    --color-accent-strong: var(--color-text-secondary);
+    --color-btn-primary-bg: var(--color-text-primary);
+    --color-btn-primary-text: var(--color-background);
+    --color-btn-primary-hover: color-mix(in srgb, var(--color-text-primary) 82%, var(--color-background));
+    --color-btn-primary-active: var(--color-text-secondary);
+    --color-focus-ring: var(--color-text-primary);
+    --color-link-visited: var(--color-text-secondary);
+    --color-success-fill: var(--color-text-primary);
+    --color-info-strong: var(--color-text-primary);
+    --color-error-soft: var(--color-background-secondary);
 
-    /* Supporting accents — use sparingly, max one per card */
-    --color-brand-blue: #2563EB;
-    --color-brand-blue-hover: #1D4ED8;
-    --color-brand-blue-active: #1E40AF;
-    --color-brand-blue-soft: #DBEAFE;
-    --color-violet: #7C3AED;
-    --color-violet-rgb: 124 58 237;
-    --color-teal: #0D9488;
-    --color-teal-rgb: 13 148 136;
-    --color-amber-fill: #F59E0B;
-    --color-amber-fill-rgb: 245 158 11;
-    --color-thread: #2563EB;
-
-    --color-border: #E2E8F0;
-    --color-border-rgb: 226 232 240;
-    --color-border-light: #E2E8F0;
-    --color-border-light-rgb: 226 232 240;
-    --color-border-strong: #CBD5E1;
-    --color-border-strong-rgb: 203 213 225;
-    --color-disabled-text: #94A3B8;
-    --color-disabled-bg: #F1F5F9;
-    --color-focus-ring: #93C5FD;
-    --color-focus-ring-rgb: 147 197 253;
-    --color-link-visited: #6D28D9;
-
-    --color-btn-primary-bg: #2563EB;
-    --color-btn-primary-bg-rgb: 37 99 235;
-    --color-btn-primary-hover: #1D4ED8;
-    --color-btn-primary-active: #1E40AF;
-    --color-btn-primary-text: #FFFFFF;
-
-    /* Status — text-safe tokens on canvas; fills + soft variants per spec */
-    --color-success: #15803D;
-    --color-success-rgb: 21 128 61;
-    --color-success-fill: #16A34A;
-    --color-success-soft: #DCFCE7;
-    --color-success-strong: #166534;
-    --color-warning: #B45309;
-    --color-warning-rgb: 180 83 9;
-    --color-warning-fill: #D97706;
-    --color-warning-soft: #FEF3C7;
-    --color-warning-strong: #92400E;
-    --color-error: #DC2626;
-    --color-error-rgb: 220 38 38;
-    --color-error-fill: #DC2626;
-    --color-error-soft: #FEE2E2;
-    --color-error-strong: #991B1B;
-    --color-info: #2563EB;
-    --color-info-rgb: 37 99 235;
-    --color-info-fill: #2563EB;
-    --color-info-soft: #DBEAFE;
-    --color-info-strong: #1E40AF;
-
-    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-    --shadow-md: 0 1px 2px rgba(15, 23, 42, 0.05);
-    --shadow-lg: 0 8px 24px rgba(15, 23, 42, 0.08);
-    --shadow-focus: 0 0 0 2px #F8FAFC, 0 0 0 4px #93C5FD;
-
-    --radius-sm: 0.5rem;
-    --radius-md: 0.75rem;
-    --radius-lg: 1rem;
+    --shadow-sm: none;
+    --shadow-md: 0 2px 6px rgb(17 17 17 / 5%);
+    --shadow-lg: 0 6px 20px rgb(17 17 17 / 6%);
+    --shadow-focus: 0 0 0 2px var(--color-background), 0 0 0 4px var(--color-focus-ring);
+    --radius-sm: 0.375rem;
+    --radius-md: 0.5rem;
+    --radius-lg: 0.75rem;
     --radius-xl: 1rem;
     --radius-full: 999px;
 
@@ -112,178 +73,28 @@
 :root[data-theme='dark'] {
     color-scheme: dark;
 
-    /* Aditi Kraft — Deep Navy foundation (never pure black) */
-    --color-background: #090E18;
-    --color-background-rgb: 9 14 24;
-    --color-background-secondary: #111827;
-    --color-background-secondary-rgb: 17 24 39;
-    --color-background-tertiary: #182235;
-    --color-background-tertiary-rgb: 24 34 53;
-    --color-surface: #111827;
-    --color-surface-rgb: 17 24 39;
-    --color-surface-subtle: #182235;
-    --color-surface-subtle-rgb: 24 34 53;
-    --color-surface-hover: #1E293B;
-    --color-overlay: rgba(2, 6, 23, 0.72);
-
-    --color-text-primary: #F8FAFC;
-    --color-text-primary-rgb: 248 250 252;
-    --color-text-secondary: #CBD5E1;
-    --color-text-secondary-rgb: 203 213 225;
-    --color-text-tertiary: #94A3B8;
-    --color-text-tertiary-rgb: 148 163 184;
-    --color-text-muted: #94A3B8;
-    --color-text-muted-rgb: 148 163 184;
-
-    /* Dark-mode accent is lightened for AA on navy; buttons stay Brand Blue */
-    --color-accent: #60A5FA;
-    --color-accent-rgb: 96 165 250;
-    --color-accent-strong: #BFDBFE;
-    --color-accent-soft: #172554;
-    --color-accent-soft-rgb: 23 37 84;
-    --color-accent-active: #93C5FD;
-    --color-accent-secondary: #A78BFA;
-    --color-accent-secondary-rgb: 167 139 250;
-
-    --color-brand-blue: #2563EB;
-    --color-brand-blue-hover: #1D4ED8;
-    --color-brand-blue-active: #1E40AF;
-    --color-brand-blue-soft: #172554;
-    --color-violet: #A78BFA;
-    --color-violet-rgb: 167 139 250;
-    --color-teal: #2DD4BF;
-    --color-teal-rgb: 45 212 191;
-    --color-amber-fill: #F59E0B;
-    --color-amber-fill-rgb: 245 158 11;
-    --color-thread: #60A5FA;
-
-    --color-border: #263449;
-    --color-border-rgb: 38 52 73;
-    --color-border-light: #263449;
-    --color-border-light-rgb: 38 52 73;
-    --color-border-strong: #334155;
-    --color-border-strong-rgb: 51 65 85;
-    --color-disabled-text: #64748B;
-    --color-disabled-bg: #111827;
-    --color-focus-ring: #60A5FA;
-    --color-focus-ring-rgb: 96 165 250;
-    --color-link-visited: #A78BFA;
-
-    --color-btn-primary-bg: #2563EB;
-    --color-btn-primary-bg-rgb: 37 99 235;
-    --color-btn-primary-hover: #1D4ED8;
-    --color-btn-primary-active: #1E40AF;
-    --color-btn-primary-text: #FFFFFF;
-
-    --color-success: #22C55E;
-    --color-success-rgb: 34 197 94;
-    --color-success-fill: #16A34A;
-    --color-success-soft: #052E16;
-    --color-success-strong: #86EFAC;
-    --color-warning: #F59E0B;
-    --color-warning-rgb: 245 158 11;
-    --color-warning-fill: #D97706;
-    --color-warning-soft: #451A03;
-    --color-warning-strong: #FCD34D;
-    --color-error: #F87171;
-    --color-error-rgb: 248 113 113;
-    --color-error-fill: #DC2626;
-    --color-error-soft: #450A0A;
-    --color-error-strong: #FCA5A5;
-    --color-info: #60A5FA;
-    --color-info-rgb: 96 165 250;
-    --color-info-fill: #2563EB;
-    --color-info-soft: #172554;
-    --color-info-strong: #BFDBFE;
-
-    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.24);
-    --shadow-md: 0 1px 2px rgba(0, 0, 0, 0.24);
-    --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.3);
-    --shadow-focus: 0 0 0 2px #090E18, 0 0 0 4px #60A5FA;
+    --color-background-rgb: 17 17 17;
+    --color-surface-rgb: 28 28 28;
+    --color-background-secondary-rgb: 37 37 37;
+    --color-background-tertiary-rgb: 48 48 48;
+    --color-text-primary-rgb: 255 255 255;
+    --color-text-secondary-rgb: 205 205 202;
+    --color-text-tertiary-rgb: 173 173 170;
+    --color-border-rgb: 58 58 56;
+    --color-border-strong-rgb: 90 90 88;
 }
 
 @media (prefers-color-scheme: dark) {
     :root:not([data-theme]) {
-        --color-background: #090E18;
-        --color-background-rgb: 9 14 24;
-        --color-background-secondary: #111827;
-        --color-background-secondary-rgb: 17 24 39;
-        --color-background-tertiary: #182235;
-        --color-background-tertiary-rgb: 24 34 53;
-        --color-surface: #111827;
-        --color-surface-rgb: 17 24 39;
-        --color-surface-subtle: #182235;
-        --color-surface-subtle-rgb: 24 34 53;
-        --color-surface-hover: #1E293B;
-        --color-overlay: rgba(2, 6, 23, 0.72);
-
-        --color-text-primary: #F8FAFC;
-        --color-text-primary-rgb: 248 250 252;
-        --color-text-secondary: #CBD5E1;
-        --color-text-secondary-rgb: 203 213 225;
-        --color-text-tertiary: #94A3B8;
-        --color-text-tertiary-rgb: 148 163 184;
-        --color-text-muted: #94A3B8;
-        --color-text-muted-rgb: 148 163 184;
-
-        --color-accent: #60A5FA;
-        --color-accent-rgb: 96 165 250;
-        --color-accent-strong: #BFDBFE;
-        --color-accent-soft: #172554;
-        --color-accent-soft-rgb: 23 37 84;
-        --color-accent-active: #93C5FD;
-        --color-accent-secondary: #A78BFA;
-        --color-accent-secondary-rgb: 167 139 250;
-
-        --color-brand-blue: #2563EB;
-        --color-brand-blue-hover: #1D4ED8;
-        --color-brand-blue-active: #1E40AF;
-        --color-brand-blue-soft: #172554;
-        --color-violet: #A78BFA;
-        --color-violet-rgb: 167 139 250;
-        --color-teal: #2DD4BF;
-        --color-teal-rgb: 45 212 191;
-        --color-amber-fill: #F59E0B;
-        --color-amber-fill-rgb: 245 158 11;
-        --color-thread: #60A5FA;
-
-        --color-border: #263449;
-        --color-border-rgb: 38 52 73;
-        --color-border-light: #263449;
-        --color-border-light-rgb: 38 52 73;
-        --color-border-strong: #334155;
-        --color-border-strong-rgb: 51 65 85;
-        --color-disabled-text: #64748B;
-        --color-disabled-bg: #111827;
-        --color-focus-ring: #60A5FA;
-        --color-focus-ring-rgb: 96 165 250;
-        --color-link-visited: #A78BFA;
-
-        --color-success: #22C55E;
-        --color-success-rgb: 34 197 94;
-        --color-success-fill: #16A34A;
-        --color-success-soft: #052E16;
-        --color-success-strong: #86EFAC;
-        --color-warning: #F59E0B;
-        --color-warning-rgb: 245 158 11;
-        --color-warning-fill: #D97706;
-        --color-warning-soft: #451A03;
-        --color-warning-strong: #FCD34D;
-        --color-error: #F87171;
-        --color-error-rgb: 248 113 113;
-        --color-error-fill: #DC2626;
-        --color-error-soft: #450A0A;
-        --color-error-strong: #FCA5A5;
-        --color-info: #60A5FA;
-        --color-info-rgb: 96 165 250;
-        --color-info-fill: #2563EB;
-        --color-info-soft: #172554;
-        --color-info-strong: #BFDBFE;
-
-        --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.24);
-        --shadow-md: 0 1px 2px rgba(0, 0, 0, 0.24);
-        --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.3);
-        --shadow-focus: 0 0 0 2px #090E18, 0 0 0 4px #60A5FA;
+        --color-background-rgb: 17 17 17;
+        --color-surface-rgb: 28 28 28;
+        --color-background-secondary-rgb: 37 37 37;
+        --color-background-tertiary-rgb: 48 48 48;
+        --color-text-primary-rgb: 255 255 255;
+        --color-text-secondary-rgb: 205 205 202;
+        --color-text-tertiary-rgb: 173 173 170;
+        --color-border-rgb: 58 58 56;
+        --color-border-strong-rgb: 90 90 88;
     }
 }
 
@@ -311,7 +122,7 @@
     h6 {
         color: var(--color-text-primary);
         font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-        font-weight: 650;
+        font-weight: 600;
         letter-spacing: -0.01em;
         line-height: 1.2;
     }
@@ -380,12 +191,6 @@
         position: relative;
         isolation: isolate;
         overflow-x: clip;
-    }
-
-    /* Aditi Kraft: calm canvas — no decorative top glow or thread. Borders carry structure. */
-    .site-shell::before,
-    .site-shell::after {
-        content: none;
     }
 
     .surface-card,
@@ -582,7 +387,7 @@
         display: block;
         color: var(--color-text-primary);
         font-size: clamp(1.05rem, 2vw, 1.4rem);
-        font-weight: 650;
+        font-weight: 600;
         letter-spacing: -0.01em;
     }
 
@@ -594,22 +399,16 @@
     }
 
     .brand-mark {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 2rem;
-        height: 2rem;
-        overflow: hidden;
-        border-radius: var(--radius-sm);
-        border: 1px solid var(--color-border);
-        background: var(--color-surface-subtle);
-        box-shadow: none;
-    }
-
-    .brand-mark-image {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
+        display: grid;
+        place-items: center;
+        width: 2.25rem;
+        aspect-ratio: 1;
+        border-radius: 20%;
+        background: var(--color-text-primary);
+        color: var(--color-background);
+        font-size: 1rem;
+        font-weight: 700;
+        letter-spacing: -0.04em;
     }
 
     .nav-link,
@@ -758,6 +557,8 @@
 
     .inline-accent-link,
     .text-link {
+        text-decoration: underline;
+        text-underline-offset: 0.18em;
         color: var(--color-accent);
     }
 
@@ -783,7 +584,7 @@
         overflow: hidden;
     }
 
-    /* Solid Brand Blue rule — no decorative gradient per spec */
+    /* Post list rule */
     .post-card-accent {
         position: absolute;
         inset: 0 0 auto;
@@ -933,7 +734,7 @@
     .blog-content h2 {
         font-size: 1.5rem;
         line-height: 2rem;
-        font-weight: 650;
+        font-weight: 600;
         margin: 2rem 0 1rem;
         scroll-margin-top: 6rem;
         letter-spacing: -0.01em;
@@ -1215,7 +1016,7 @@
     .number-mark {
         font-family: 'Inter', system-ui, sans-serif;
         font-size: 1.5rem;
-        font-weight: 650;
+        font-weight: 600;
         letter-spacing: -0.01em;
         color: var(--color-accent);
         font-variant-numeric: tabular-nums;
@@ -1247,10 +1048,10 @@
     }
 
     /* ================================================================
-       AditiKraft-style editorial primitives
+       Homepage
        ================================================================ */
 
-    /* Hero — calm, flat per Aditi Kraft (no glow / grid) */
+    /* Introduction */
     .hero-section {
         position: relative;
         isolation: isolate;
@@ -1268,76 +1069,35 @@
         content: none;
     }
 
-    /* Eyebrow chip — flat, wraps safely on 320px screens */
     .eyebrow {
         display: inline-flex;
         align-items: center;
-        gap: 0.5rem;
-        max-width: 100%;
-        padding: 0.375rem 0.75rem;
-        border-radius: var(--radius-full);
-        border: 1px solid var(--color-border);
-        background: var(--color-accent-soft);
+        gap: 0.75rem;
         color: var(--color-text-primary);
-        font-size: 0.72rem;
-        font-weight: 600;
-        letter-spacing: 0.03em;
-        line-height: 1.4;
+        font-size: 1rem;
+        font-weight: 500;
     }
 
-    @media (min-width: 640px) {
-        .eyebrow {
-            font-size: 0.75rem;
-        }
+    .eyebrow-dot {
+        width: 2rem;
+        height: 2px;
+        background: currentColor;
     }
 
-    .eyebrow .eyebrow-dot {
-        flex-shrink: 0;
-        width: 0.5rem;
-        height: 0.5rem;
-        border-radius: 50%;
-        background: var(--color-success-fill);
-    }
-
-    .eyebrow .eyebrow-icon {
-        color: var(--color-accent);
-    }
-
-    /* Hero typography — H2 size on mobile, Display on sm+ */
     .hero-title {
-        font-family: 'Inter', system-ui, sans-serif;
-        font-size: 2rem;
-        font-weight: 700;
-        letter-spacing: -0.01em;
-        line-height: 1.2;
-        color: var(--color-text-primary);
+        font-size: clamp(2.35rem, 5.2vw, 4.25rem);
+        font-weight: 600;
+        letter-spacing: -0.035em;
+        line-height: 1.04;
         text-wrap: balance;
-        overflow-wrap: break-word;
-    }
-
-    @media (min-width: 640px) {
-        .hero-title {
-            font-size: clamp(2.5rem, 4vw, 3rem);
-            line-height: 1.15;
-        }
     }
 
     .hero-subtitle {
         display: block;
-        margin-top: 0.375rem;
-        color: var(--color-text-secondary);
-        font-weight: 600;
-        font-size: 1.125rem;
-        letter-spacing: -0.01em;
-        line-height: 1.4;
-    }
-
-    @media (min-width: 640px) {
-        .hero-subtitle {
-            margin-top: 0.5rem;
-            font-size: clamp(1.25rem, 2vw, 1.5rem);
-            line-height: 1.3;
-        }
+        margin-top: 0.85rem;
+        font-size: clamp(1.25rem, 2.45vw, 1.9rem);
+        letter-spacing: -0.035em;
+        line-height: 1.25;
     }
 
     .hero-lead {
@@ -1356,41 +1116,41 @@
         }
     }
 
-    /* Hero proof grid — 3-up cards, solid left rule */
     .hero-proof-grid {
         display: grid;
-        grid-template-columns: repeat(1, minmax(0, 1fr));
-        gap: 1rem;
+        border-block: 1px solid var(--color-border-strong);
+    }
+
+    .hero-proof-card {
+        padding-block: 1.5rem;
+    }
+
+    .hero-proof-card + .hero-proof-card {
+        border-top: 1px solid var(--color-border);
     }
 
     @media (min-width: 768px) {
         .hero-proof-grid {
-            grid-template-columns: repeat(3, minmax(0, 1fr));
+            grid-template-columns: repeat(3, 1fr);
+            padding-block: 2rem;
         }
-    }
 
-    .hero-proof-card {
-        position: relative;
-        overflow: hidden;
-        min-height: 9.5rem;
-        padding: 1.25rem 1.25rem 1.25rem 1.5rem;
-        border: 1px solid var(--color-border);
-        border-radius: var(--radius-md);
-        background: var(--color-surface);
-        transition: border-color var(--anim-base), box-shadow var(--anim-slow);
-    }
+        .hero-proof-card {
+            padding: 0 2rem;
+        }
 
-    .hero-proof-card:hover {
-        border-color: var(--color-border-strong);
-        box-shadow: var(--shadow-lg);
-    }
+        .hero-proof-card:first-child {
+            padding-left: 0;
+        }
 
-    .hero-proof-card::before {
-        content: '';
-        position: absolute;
-        inset: 0 auto 0 0;
-        width: 2px;
-        background: var(--color-accent);
+        .hero-proof-card:last-child {
+            padding-right: 0;
+        }
+
+        .hero-proof-card + .hero-proof-card {
+            border-top: 0;
+            border-left: 1px solid var(--color-border);
+        }
     }
 
     .hero-proof-meta {
@@ -1409,7 +1169,7 @@
         margin-bottom: 0.5rem;
         color: var(--color-text-primary);
         font-size: 1.25rem;
-        font-weight: 650;
+        font-weight: 600;
         letter-spacing: -0.01em;
         line-height: 1.4;
     }
@@ -1461,7 +1221,7 @@
         margin-top: 1rem;
         font-family: 'Inter', system-ui, sans-serif;
         font-size: 2rem;
-        font-weight: 650;
+        font-weight: 600;
         letter-spacing: -0.01em;
         line-height: 1.25;
         color: var(--color-text-primary);
@@ -1597,7 +1357,7 @@
     .ak-feature-showcase-title {
         margin-top: 1rem;
         font-size: 1.5rem;
-        font-weight: 650;
+        font-weight: 600;
         letter-spacing: -0.01em;
         line-height: 1.33;
         color: var(--color-text-primary);
@@ -1815,45 +1575,49 @@
     }
 
     /* Refined identity card used inside the hero */
-    .identity-summary {
-        position: relative;
-        overflow: hidden;
-        padding: 1.5rem;
-        border: 1px solid var(--color-border);
-        border-radius: var(--radius-lg);
-        background: var(--color-surface);
-        box-shadow: var(--shadow-sm);
-    }
-
-    .identity-summary::before {
-        content: '';
-        position: absolute;
-        inset: 0 auto 0 0;
-        width: 2px;
-        background: var(--color-accent);
+    .identity-summary-heading {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
     }
 
     .identity-summary-photo {
-        width: 4.5rem;
-        height: 4.5rem;
-        border-radius: var(--radius-sm);
-        padding: 2px;
-        background: var(--color-surface);
-        border: 1px solid var(--color-border-strong);
-        box-shadow: none;
+        width: 5rem;
+        flex-shrink: 0;
     }
 
     .identity-summary-photo img {
         width: 100%;
-        height: 100%;
-        border-radius: calc(var(--radius-sm) - 2px);
+        aspect-ratio: 1;
         object-fit: cover;
-        background: var(--color-surface);
+        border-radius: var(--radius-md);
+        filter: grayscale(1);
+    }
+
+    @media (min-width: 1024px) {
+        .identity-summary {
+            width: min(100%, 21rem);
+            justify-self: end;
+        }
+
+        .identity-summary-heading {
+            display: grid;
+        }
+
+        .identity-summary-photo {
+            width: 100%;
+        }
+
+        .identity-summary-heading > :last-child {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+        }
     }
 
     .identity-summary-name {
         font-size: 1.25rem;
-        font-weight: 650;
+        font-weight: 600;
         letter-spacing: -0.01em;
         line-height: 1.4;
         color: var(--color-text-primary);
@@ -2049,7 +1813,7 @@
     .project-card-link:hover {
         background: var(--color-btn-primary-bg);
         border-color: var(--color-btn-primary-bg);
-        color: #ffffff;
+        color: var(--color-btn-primary-text);
     }
 
     .project-card-link-arrow {
@@ -2061,32 +1825,6 @@
         transform: translateX(2px);
     }
 
-    /* ---------- Card contrast — surfaces stay distinct on Canvas ---------- */
-    :root:not([data-theme='dark']) .hero-proof-card,
-    :root:not([data-theme='dark']) .ak-info-tile,
-    :root:not([data-theme='dark']) .capability-panel,
-    :root:not([data-theme='dark']) .project-card {
-        background: #FFFFFF;
-        border-color: #E2E8F0;
-    }
-
-    :root[data-theme='dark'] .hero-proof-card,
-    :root[data-theme='dark'] .ak-info-tile,
-    :root[data-theme='dark'] .capability-panel,
-    :root[data-theme='dark'] .project-card {
-        background: #111827;
-        border-color: #263449;
-    }
-
-    @media (prefers-color-scheme: dark) {
-        :root:not([data-theme]) .hero-proof-card,
-        :root:not([data-theme]) .ak-info-tile,
-        :root:not([data-theme]) .capability-panel,
-        :root:not([data-theme]) .project-card {
-            background: #111827;
-            border-color: #263449;
-        }
-    }
 }
 
 @layer utilities {

@@ -93,9 +93,9 @@
         </div>
 
         <aside class="identity-summary">
-            <div class="flex items-center gap-4">
+            <div class="identity-summary-heading">
                 <div class="identity-summary-photo">
-                    <img src="images/bipinpaul.jpeg" alt="Bipin Paul" loading="lazy"/>
+                    <img src="images/bipinpaul.jpeg" alt="Bipin Paul" fetchpriority="high"/>
                 </div>
                 <div>
                     <p class="identity-summary-name">Bipin Paul</p>
@@ -280,7 +280,7 @@
                 <header class="project-card-header">
                     <span class="project-card-kind">@project.Kind</span>
                     <span class="project-card-lang">
-                        <span class="project-card-lang-dot" style="background-color: @project.LanguageColor;"></span>
+                        <span class="project-card-lang-dot"></span>
                         <span>@project.Language</span>
                     </span>
                 </header>
@@ -415,64 +415,56 @@
             "https://github.com/AditiKraft/AditiKraft.Aspire.Hosting.SecretSync",
             ["Aspire", "GitHub", "S3"],
             "Aspire package",
-            "C#",
-            "#2563EB"),
+            "C#"),
         new(
             "HttpsGateway",
             "I wanted a stable HTTPS address for each local service, even when its port changed. HttpsGateway handles routing and certificates for Aspire apps.",
             "https://github.com/AditiKraft/AditiKraft.Aspire.Hosting.HttpsGateway",
             ["Aspire", "YARP", "HTTPS"],
             "Aspire package",
-            "C#",
-            "#2563EB"),
+            "C#"),
         new(
             "UrlShortener",
             "A self-hostable URL shortener: ASP.NET Core Minimal API, PostgreSQL, Auth0 for auth, and a Blazor WebAssembly UI.",
             "https://github.com/AditiKraft/UrlShortener",
             ["Minimal API", "PostgreSQL", "Auth0", "Blazor"],
             "Reference app",
-            "C#",
-            "#2563EB"),
+            "C#"),
         new(
             "GitWorktreeManager",
             "I used AI coding agents to build Git Worktree Manager so I could run several agents on the same repo, each in its own worktree.",
             "https://github.com/iambipinpaul/GitWorktreeManager",
             ["Visual Studio", "JetBrains", "Git"],
             "IDE tooling",
-            "C#",
-            "#2563EB"),
+            "C#"),
         new(
             "ScreenShift",
             "A tiny Windows 11 tray app that switches your primary monitor in a single click.",
             "https://github.com/iambipinpaul/ScreenShift",
             ["Windows 11", "Tray app", "Utility"],
             "Desktop app",
-            "C#",
-            "#2563EB"),
+            "C#"),
         new(
             "AspNetCoreDevOps",
             "A .NET 8 reference pipeline: build, test, containerize, and push to a registry using Nuke and Cake.",
             "https://github.com/iambipinpaul/AspNetCoreDevOps",
             ["Docker", "Cake", "Nuke", "CI/CD"],
             "DevOps template",
-            "C#",
-            "#2563EB"),
+            "C#"),
         new(
             "Blazor.Seo.Friendly.FlickerFree",
             "Make Blazor WebAssembly SEO-friendly and flicker-free with bot detection and prerendering. .NET 8.",
             "https://github.com/iambipinpaul/Blazor.Seo.Friendly.FlickerFree",
             ["Blazor", "SEO", "Prerendering"],
             "Sample",
-            "C#",
-            "#2563EB"),
+            "C#"),
         new(
             "BlazorDisplaySpinnerAutomatically",
             "Show a loading spinner automatically on every API call in Blazor — no per-request wiring. .NET 8.",
             "https://github.com/iambipinpaul/BlazorDisplaySpinnerAutomatically",
             ["Blazor", "UX", "HttpClient"],
             "Sample",
-            "C#",
-            "#2563EB")
+            "C#")
     ];
 
     private sealed record FocusArea(string Title, string Description, string IconClass, string IconSvg);
@@ -483,6 +475,5 @@
         string Url,
         IReadOnlyList<string> Tags,
         string Kind,
-        string Language,
-        string LanguageColor);
+        string Language);
 }

@@ -8,8 +8,8 @@
         (() => {
             const storageKey = 'theme-preference';
              const themeColors = {
-                light: '#F8FAFC',
-                dark: '#090E18'
+                light: '#F7F7F5',
+                dark: '#111111'
              };
             const darkMediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
 
@@ -152,7 +152,7 @@
             window.addEventListener('pageshow', () => applyTheme());
         })();
     </script>
-    <meta id="theme-color-meta" name="theme-color" content="#F8FAFC"/>
+    <meta id="theme-color-meta" name="theme-color" content="#F7F7F5"/>
     <meta name="color-scheme" content="light dark"/>
     <base href="/"/>
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
